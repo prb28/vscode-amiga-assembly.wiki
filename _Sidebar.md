@@ -1,8 +1,8 @@
 ## [Home](Home)
 ### First Steps
-- [Getting stared](Getting-started)
-- [Running emulator](Running)
-- [Debugging emulator](Debugging)
+- [Getting started](Getting-started)
+- [Running emulator](Running-emulator)
+- [Debugging emulator](Debugging-emulator)
 ### Features
 - [Converter](Converter)
 - [Calculator](Calculator)
