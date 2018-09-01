@@ -5,7 +5,6 @@
 - [WINUAE](http://www.winuae.net/) from Toni Wilen (and other contributors)  - [sources](https://github.com/tonioni/WinUAE)
 - [Capstone](http://www.capstone-engine.org/) from Nguyen Anh Quynh (and other contributors) - [sources](https://github.com/aquynh/capstone)
 
-
 ## Documentation sources
 - Amiga development: http://amiga-dev.wikidot.com/information:hardware
 - M68k instruction set: http://users.encs.concordia.ca/~aagarwal/coen311/motorola68000.txt
@@ -39,3 +38,9 @@ and many others, see the [package.json](https://github.com/prb28/vscode-amiga-as
 ## Alternatives
 - m68k vscode plugin from Steven Tattersall: https://marketplace.visualstudio.com/items?itemName=steventattersall.m68k
 - Calculator plugin from Lixquid: https://marketplace.visualstudio.com/items?itemName=lixquid.calculator
+
+## Sources used for the code examples
+- Scoopex Tutorial: http://coppershade.org/
+- Helloworld from Grzegorz Kraszewski: https://github.com/Sakura-IT/Amiga-programming-examples/blob/master/ASM/HelloWorld/helloworld.s
+
+
