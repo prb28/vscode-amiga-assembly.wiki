@@ -1,3 +1,4 @@
+_new in version 0.7.0_
 ## Prerequisits
 Build FS-UAE **version with remote debug** or at least get the [binary file](External-tools).
 
