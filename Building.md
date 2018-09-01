@@ -12,11 +12,9 @@ Setup:
         "enabled": true,
         "file": "my/path/to/vasmm68k_mot",
         "options": [
-            "-kick1hunks",
-            "-devpac",
+            "-m68000",
             "-Fhunk",
-            "-w",
-            "-chklabels"
+            "-linedebug"
         ]
     },
     "amiga-assembly.vlink": {
