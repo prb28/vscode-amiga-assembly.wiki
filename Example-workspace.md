@@ -1,0 +1,1 @@
+You can clone the [example workspace](https://github.com/prb28/vscode-amiga-wks-example) and use it to test the extension.
