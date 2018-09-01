@@ -1,2 +1,4 @@
 ## These persons contributed to the project
-[Stephen Moody](https://github.com/SteveMoody73)
+[Stephen Moody](https://github.com/SteveMoody73) added some m68k documentation.
+
+[Daniel Collin](https://github.com/emoon) has implemented the GDB remote protocol in FS-UAE [sources](https://github.com/emoon/fs-uae).

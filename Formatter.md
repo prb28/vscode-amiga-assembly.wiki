@@ -1,0 +1,32 @@
+_new in version 0.4.0_
+## Format a document
+The assembly language will be formatted with the standard shortcuts :
+- On Windows Shift + Alt + F
+- On Mac Shift + Option + F
+- On Ubuntu Ctrl + Shift + I
+- or Ctrl + Shift + P (or Command + Shift + P on Mac), and then search for "Format Document".
+
+![Formatting screenshot](images/formatting.gif)
+
+## Format a selection
+- The format sizes are calculated only for the selection 
+
+![Formatting screenshot](images/formattingrange.gif)
+
+## Format on typing
+- Activate option formatOnType in the settings
+```
+{
+    ...
+    "editor.formatOnType": true,
+    ...
+}
+```
+
+![Formatting screenshot](images/formattingontype.gif)
+
+## Configure spacing between elements
+
+|label|spacing|instruction|spacing|data|spacing|comment|
+|-----|-----|-----|-----|-----|-----|-----|
+|`mylabel`|**amiga-assembly.format.labelToInstructionDistance**|`move.l`|**amiga-assembly.format.instructionToDataDistance**|`d0,a0`|**amiga-assembly.format.dataToCommentsDistance**|`; mycomment`|

@@ -1,21 +1,41 @@
 ## Open source projects
 - MathCalc from [Pavel Ivashkov](https://github.com/paiv): a parser for basic mathematical expressions From here: https://paiv.github.io/blog/2016/03/23/js-calc.html
 - [VASM](http://sun.hasenbraten.de/vasm/index.php?view=main) and [VLINK](http://sun.hasenbraten.de/vlink/index.php?view=main) from Volker Barthelmann and Frank Wille : compilation and linking for amiga m68k
+- [FS-UAE](https://fs-uae.net/) from Frode Solheim (and other contributors) - [sources](https://github.com/FrodeSolheim/fs-uae) - [Daniel Collin version with gdb remote protocol](https://github.com/emoon/fs-uae)
+- [WINUAE](http://www.winuae.net/) from Toni Wilen (and other contributors)  - [sources](https://github.com/tonioni/WinUAE)
+- [Capstone](http://www.capstone-engine.org/) from Nguyen Anh Quynh (and other contributors) - [sources](https://github.com/aquynh/capstone)
+
+
 ## Documentation sources
 - Amiga development: http://amiga-dev.wikidot.com/information:hardware
 - M68k instruction set: http://users.encs.concordia.ca/~aagarwal/coen311/motorola68000.txt
+
 ## Extensions used for development
 - TextMate Languages from Ben Hockley: https://marketplace.visualstudio.com/items?itemName=Togusa09.tmlanguage
 - Spell Right from Bartosz Antosik: https://marketplace.visualstudio.com/items?itemName=ban.spellright
 - TSLint from egamma: https://marketplace.visualstudio.com/items?itemName=eg2.tslint
+
 ## Dependencies for tests
 - TypeScript: https://www.typescriptlang.org/
 - node: https://nodejs.org/en/
 - tslint: https://palantir.github.io/tslint/
 - chai: http://www.chaijs.com/
+- chai-as-promise: https://github.com/domenic/chai-as-promised
 - mocha: https://mochajs.org/
+- instambul: https://gotwarlost.github.io/istanbul/
+- ts-mockito: https://github.com/NagRock/ts-mockito
+- gulp: https://gulpjs.com/
+
+and many others, see the [package.json](https://github.com/prb28/vscode-amiga-assembly/blob/master/package.json) file.
+
+## Build and coverage
+- Travis: https://travis-ci.org/
+- appveyor: https://ci.appveyor.com/
+- coveralls: https://coveralls.io/
+
 ## Screen capture
 - licecap: https://www.cockos.com/licecap/
+
 ## Alternatives
 - m68k vscode plugin from Steven Tattersall: https://marketplace.visualstudio.com/items?itemName=steventattersall.m68k
 - Calculator plugin from Lixquid: https://marketplace.visualstudio.com/items?itemName=lixquid.calculator

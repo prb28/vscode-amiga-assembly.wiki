@@ -1,3 +1,4 @@
+_new in version 0.5.0_
 ## Simple calculator command
 
 ![Simple calculator command](images/calculator.gif)

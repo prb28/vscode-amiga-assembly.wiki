@@ -1,0 +1,48 @@
+_new in version 0.6.0_
+## VASM and VLINK integration
+You can compile your program with [VASM](http://sun.hasenbraten.de/vasm/) and [VLINK](http://sun.hasenbraten.de/vlink/).
+
+Setup:
+- Download sources and compile VASM : http://sun.hasenbraten.de/vasm/index.php?view=compile
+- Download sources and compile VLINK : http://sun.hasenbraten.de/vlink/index.php?view=compile
+- Configure Amiga Assembly (don't forget to enable VASM and VLINK):
+```
+{
+    "amiga-assembly.vasm": {
+        "enabled": true,
+        "file": "my/path/to/vasmm68k_mot",
+        "options": [
+            "-kick1hunks",
+            "-devpac",
+            "-Fhunk",
+            "-w",
+            "-chklabels"
+        ]
+    },
+    "amiga-assembly.vlink": {
+        "enabled": true,
+        "file": "my/path/to/vlink",
+        "includes": "**/*.{s,S,asm,ASM}",
+        "excludes": "",
+        "exefilename": "a.out",
+        "options": [
+            "-bamigahunk",
+            "-Bstatic"
+        ]
+    }
+}
+```
+- Relaunch Visual Studio Code
+
+Now you can launch the build :
+- Saving a file will produce a file in the build directory : 'build/myfile.o'.
+- or Ctrl + Shift + P (or Command + Shift + P on Mac), and then search for Build Workspace: all the files will be built and the executable will be created.
+- or click on the "Build" button on the satus bar to build the workspace.
+
+![Output window screenshot](images/buildworkspace.gif)
+
+## Compilation diagnostics
+VASM will produce errors in the editor.
+There is a output window to see the raw output from the compiler and linker.
+
+![Diagnostics screenshot](images/diagnostics.gif)
