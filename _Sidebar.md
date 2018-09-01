@@ -1,7 +1,9 @@
 ## [Home](Home)
 ### First Steps
 - [Getting started](Getting-started)
+- [External tools](External-tools)
 - [Building](Building)
+- [Preparing emulator](Prepare-emulator)
 - [Running emulator](Running-emulator)
 - [Debugging emulator](Debugging-emulator)
 ### Features
@@ -11,6 +13,9 @@
 - [Disassembler](Disassembler)
 - [Documentation](Documentation)
 - [Formatter](Formatter)
+### Helpers
+- [Prebuilt binaries](Prebuilt-binaries)
+- [Example workspace](Example-workspace)
 ### Miscellaneous
-- [Contributors](Contributors)
-- [Used projects](Used-projects)
+- [3rd party projects](3rd-party-projects)
+- [Other contributors](Other-contributors)
