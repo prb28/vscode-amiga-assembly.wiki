@@ -1,12 +1,12 @@
-[Home](Home)
+## [Home](Home)
 ### First Steps
-_ [Getting stared](Getting-started)
-_ [Running emulator](Running)
-_ [Debugging emulator](Debugging)
+- [Getting stared](Getting-started)
+- [Running emulator](Running)
+- [Debugging emulator](Debugging)
 ### Features
-_ [Converter](Converter)
-_ [Calculator](Calculator)
-_ [Color editor](Color-editor)
+- [Converter](Converter)
+- [Calculator](Calculator)
+- [Color editor](Color-editor)
 ### Miscellaneous
-_ [Contributors](Contributors)
-_ [Used projects](Used-projects)
+- [Contributors](Contributors)
+- [Used projects](Used-projects)

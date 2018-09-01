@@ -1,4 +1,4 @@
-# Getting started
+## Getting started
 1. Download [Visual Studio Code](https://code.visualstudio.com/)
 
 2. Install the plugin
