@@ -5,12 +5,12 @@
 - [Running emulator](Running-emulator)
 - [Debugging emulator](Debugging-emulator)
 ### Features
-- [Formatter](Formatter)
-- [Documentation](Documentation)
-- [Converter](Converter)
 - [Calculator](Calculator)
 - [Color editor](Color-editor)
-- [Disassemble](Disassemble)
+- [Converter](Converter)
+- [Disassembler](Disassembler)
+- [Documentation](Documentation)
+- [Formatter](Formatter)
 ### Miscellaneous
 - [Contributors](Contributors)
 - [Used projects](Used-projects)

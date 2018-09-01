@@ -5,7 +5,7 @@ You can compile your program with [VASM](http://sun.hasenbraten.de/vasm/) and [V
 Setup:
 - Download sources and compile VASM : http://sun.hasenbraten.de/vasm/index.php?view=compile
 - Download sources and compile VLINK : http://sun.hasenbraten.de/vlink/index.php?view=compile
-- Configure Amiga Assembly (don't forget to enable VASM and VLINK):
+- Configure Amiga Assembly (**don't forget to enable VASM and VLINK**):
 ```
 {
     "amiga-assembly.vasm": {
