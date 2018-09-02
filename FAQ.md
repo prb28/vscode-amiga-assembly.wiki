@@ -15,6 +15,8 @@ To disable de mouse capture by FS-UAE add the launch option (_.vscode/launch.jso
     }
 }
 ```
-
-
+## The debugger does not hit a breakpoint
+Please verify:
+- You have at least a 0.7 version extension installed
+- FS-UAE is a [custom build](External-tools) with the remote debugger (try with the [prebuilt binaries](Prebuilt-binaries)).
 
