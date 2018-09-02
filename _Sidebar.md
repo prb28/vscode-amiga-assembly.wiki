@@ -14,6 +14,7 @@
 - [Documentation](Documentation)
 - [Formatter](Formatter)
 ### Helpers
+- [FAQ](FAQ)
 - [Prebuilt binaries](Prebuilt-binaries)
 - [Example workspace](Example-workspace)
 ### Miscellaneous
