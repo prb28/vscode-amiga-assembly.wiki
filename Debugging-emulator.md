@@ -9,19 +9,21 @@ Follow [this wiki page](Prepare-emulator)
 ![Launch Debug](images/debug.gif)
 
 ## Debugger commands
+- '$' is used for the addresse of a symbol
+- '#' is used for the addresse pointed by a symbol
 
 ### Memory dump
 - **m** _address_, _size_[, _wordSizeInBytes_, _rowSizeInWords_, _ab_] with  _a_: show ascii output, _b_: show bytes output
 
     example: `m 5c50,10,2,4`
 
-- **m** ${_register_|_symbol_}, _size_[, _wordSizeInBytes_, _rowSizeInWords_]
+- **m** $|#{_register_|_symbol_}, _size_[, _wordSizeInBytes_, _rowSizeInWords_]
 
     example: `m ${mycopperlabel},10,2,4`
 
 ### Disassembled Memory
 
-- **m** _address_|${_register_|_symbol_},_size_,**d**
+- **m** _address_|$|#{_register_|_symbol_},_size_,**d**
 
     example: `m ${pc},10,d`
 
