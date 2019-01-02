@@ -16,6 +16,11 @@
 - Spell Right from Bartosz Antosik: https://marketplace.visualstudio.com/items?itemName=ban.spellright
 - TSLint from egamma: https://marketplace.visualstudio.com/items?itemName=eg2.tslint
 
+## Dependencies for runtime
+- glob: https://github.com/isaacs/node-glob#readme
+- await-notify: https://github.com/davidaq/node-await-notify
+- ts-simple-mutex: https://github.com/dlukanin/ts-simple-mutex
+
 ## Dependencies for tests
 - TypeScript: https://www.typescriptlang.org/
 - node: https://nodejs.org/en/
@@ -42,7 +47,7 @@ and many others, see the [package.json](https://github.com/prb28/vscode-amiga-as
 - Calculator plugin from Lixquid: https://marketplace.visualstudio.com/items?itemName=lixquid.calculator
 
 ## Sources used for the code examples
-- Scoopex Tutorial: http://coppershade.org/
+- Photon (Scoopex) Tutorial: http://coppershade.org/
 - Helloworld from Grzegorz Kraszewski: https://github.com/Sakura-IT/Amiga-programming-examples/blob/master/ASM/HelloWorld/helloworld.s
 
 
