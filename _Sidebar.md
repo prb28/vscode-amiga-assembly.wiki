@@ -13,6 +13,7 @@
 - [Disassembler](Disassembler)
 - [Documentation](Documentation)
 - [Formatter](Formatter)
+- [ADF disk file](ADFTools)
 ### Helpers
 - [FAQ](FAQ)
 - [Prebuilt binaries](Prebuilt-binaries)
