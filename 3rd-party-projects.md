@@ -4,6 +4,8 @@
 - [FS-UAE](https://fs-uae.net/) from Frode Solheim (and other contributors) - [sources](https://github.com/FrodeSolheim/fs-uae) - [Daniel Collin version with gdb remote protocol](https://github.com/emoon/fs-uae)
 - [WINUAE](http://www.winuae.net/) from Toni Wilen (and other contributors)  - [sources](https://github.com/tonioni/WinUAE)
 - [Capstone](http://www.capstone-engine.org/) from Nguyen Anh Quynh (and other contributors) - [sources](https://github.com/aquynh/capstone)
+- [ADFTools](https://github.com/bos4711/adftools) tools to create and modify the ADF disk files from Rikard Bosnjakovic.
+- [ADFLib](https://github.com/lclevy/ADFlib) Library from Laurent Clévy used by the ADFTools.
 
 ## Documentation sources
 - Amiga development: http://amiga-dev.wikidot.com/information:hardware
