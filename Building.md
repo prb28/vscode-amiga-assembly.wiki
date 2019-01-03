@@ -44,3 +44,22 @@ VASM will produce errors in the editor.
 There is a output window to see the raw output from the compiler and linker.
 
 ![Diagnostics screenshot](images/diagnostics.gif)
+
+## Settings
+### VASM
+
+|option|description|
+| ---|--- |
+|enabled| Enables the build with VASM|
+|file| VASM executable file with path|
+|options| build options sent to VASM, see the [documentation](http://www.ibaug.de/vasm/doc/vasm.pdf) or [this](http://sun.hasenbraten.de/vasm/index.php?view=main) for more informations|
+
+### VLINK
+|option|description|
+| ---|--- |
+|enabled| Enables the link with VLINK|
+|file| VLINK executable file with path|
+|includes| files to include in the link|
+|excludes| files to exclude from the link|
+|exefilename| Output executable file linked|
+|options| build options sent to VLINK, see the [vlink site](http://sun.hasenbraten.de/vlink/index.php?view=main) for more informations|
