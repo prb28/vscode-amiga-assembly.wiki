@@ -30,3 +30,21 @@ The assembly language will be formatted with the standard shortcuts :
 |label|spacing|instruction|spacing|data|spacing|comment|
 |-----|-----|-----|-----|-----|-----|-----|
 |`mylabel`|**amiga-assembly.format.labelToInstructionDistance**|`move.l`|**amiga-assembly.format.instructionToDataDistance**|`d0,a0`|**amiga-assembly.format.dataToCommentsDistance**|`; mycomment`|
+
+## Set a prefered comment and/or instruction position while formatting a source
+_new in version 0.12.0_
+- In the workspace or folder settings
+
+```
+{
+    ...
+    "amiga-assembly.format.preferedCommentPosition": 80,
+    "amiga-assembly.format.preferedIntructionPosition": 10
+    ...
+}
+```
+
+|option|description|
+| ---|--- |
+|preferedCommentPosition| Column of the comments, if not possible it will be placed according to the value of dataToCommentsDistance|
+|preferedIntructionPosition| Column of the instructions, if not possible it will be placed according to the value of labelToInstructionDistance|
