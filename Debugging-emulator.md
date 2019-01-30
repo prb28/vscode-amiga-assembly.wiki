@@ -34,3 +34,60 @@ Follow [this wiki page](Prepare-emulator)
 
 - **M** ${_register_|_symbol_}=_bytes_
     example: `M ${mycopperlabel}=0ff534`
+
+
+## Settings
+
+The debugger communicates with the emulator with tcp/ip socket.
+
+```
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "fs-uae",
+            "request": "launch",
+            "name": "LINUX Debug",
+            "stopOnEntry": true,
+            "serverName": "localhost",
+            "serverPort": 6860,
+            "trace": false,
+            "startEmulator": true,
+            "buildWorkspace": true,
+            "emulator": "${workspaceFolder}/bin/debian9_x64/fs-uae",
+            "program": "${workspaceFolder}/fs-uae/hd0/gencop",
+            "options": [
+                "--chip_memory=1024",
+                "--hard_drive_0=${workspaceFolder}/fs-uae/hd0",
+                "--joystick_port_1=none",
+                "--amiga_model=A1200",
+                "--slow_memory=1792",
+                "--remote_debugger=200",
+                "--use_remote_debugger=true",
+                "--automatic_input_grab=0"
+            ],
+            "sourceFileMap": {
+                "Path/in/the/binary": "path/in/the/filesystem"
+            },
+            "emulatorWorkingDir": "."
+        }
+    ]
+}
+```
+
+|option|description|
+| ---|--- |
+|type| 'fs-uae' for the fs-uae emulator|
+|request| type of debuging method must be 'launch'|
+|name| Name of the configuration|
+|stopOnEntry| If true the program will stop on the first instruction|
+|serverName| Name of the server containing the fs-uae emulator |
+|serverPort| Socket port number opened for debug by the emulator|
+|trace| If true logs will be added to the output console|
+|startEmulator| If true the emulator is started (false is use to debug the fs-uae emulator) |
+|emulatorWorkingDir| Working dir for the emulator run|
+|buildWorkspace| If true the workspace will be built before the run|
+|emulator| File (with path) to the emulator binary|
+|program| Program file to launch|
+|sourceFileMap| Sources paths replacements (usefull if the build was done in a another directory)|
+|options| Options to send to the emulator (see fs-uae options)|
