@@ -14,6 +14,7 @@
 - [Documentation](Documentation)
 - [Formatter](Formatter)
 - [ADF disk file](ADFTools)
+- [List used registers](UsedRegisters)
 ### Helpers
 - [FAQ](FAQ)
 - [Prebuilt binaries](Prebuilt-binaries)
