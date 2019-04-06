@@ -10,6 +10,7 @@ Follow [this wiki page](Prepare-emulator)
 
 ## Copper debugging
 _new in version 0.14.0_
+
 You may debug the copper list like a normal assembly program and add breakpoints. Some fs-uae internals make the stepping jump over some lines, and the breakpoints may be hit after the selected line.
 
 ## Debugger commands
