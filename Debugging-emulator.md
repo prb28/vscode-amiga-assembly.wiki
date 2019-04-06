@@ -8,6 +8,10 @@ Follow [this wiki page](Prepare-emulator)
 ## Create a debug configuration and debug !
 ![Launch Debug](images/debug.gif)
 
+## Copper debugging
+_new in version 0.14.0_
+You may debug the copper list like a normal assembly program and add breakpoints. Some fs-uae internals make the stepping jump over some lines, and the breakpoints may be hit after the selected line.
+
 ## Debugger commands
 - '$' is used for the addresse of a symbol
 - '#' is used for the addresse pointed by a symbol

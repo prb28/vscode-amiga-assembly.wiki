@@ -20,3 +20,8 @@ Please verify:
 - You have at least a 0.7 version extension installed
 - FS-UAE is a [custom build](External-tools) with the remote debugger (try with the [prebuilt binaries](Prebuilt-binaries)).
 
+## The copper debugger does not stop in each line
+This is due to the way fs-uae deals with the copper emulation.
+
+## The copper breakpoint is hit on a wrong line
+This is due to the way fs-uae deals with the copper emulation.
