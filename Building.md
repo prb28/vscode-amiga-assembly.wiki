@@ -82,3 +82,39 @@ Create a custom task un vscode (or a .vscode/tasks.json) and add:
     ]
 }
 '''
+
+## Adding pre and post build tasks
+This can be done with vscode tasks, create a .vscode/tasks.json with:
+```
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "PreBuildTask",
+            "command": "echo",
+            "args": [
+                "start"
+            ]
+        },
+        {
+            "label": "Amiga Build",
+            "type": "process",
+            "command": "${command:amiga-assembly.build-vasm-workspace}",
+            "dependsOn": [
+                "PreBuildTask"
+            ]
+        },
+        {
+            "label": "Complete Build (with postbuild)",
+            "command": "echo",
+            "args": [
+                "end"
+            ],
+            "dependsOn": [
+                "Amiga Build"
+            ]
+        }
+    ]
+}
+```
+For further documentation: [vscode tasks](https://code.visualstudio.com/Docs/editor/tasks).
