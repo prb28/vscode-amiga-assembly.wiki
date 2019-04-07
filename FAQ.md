@@ -28,3 +28,18 @@ This is due to the way fs-uae deals with the copper emulation.
 
 ## The message "Build aborted: there are compile errors" appears, what's happening ?
 Go to the "output" tab (menu: view/Output), if you select "Amiga Assembly" in the combo (in the Output tab view) you will see all the errors from vasm / vlink.
+
+## The breakpoints are not resolved
+If you use a binary compiled from files in another workspace directory, the debug info may point to an unkhnown path. In this case, you'll have to set the replacement expressions in the launch configuration.
+```
+    "configurations": [
+        {
+            "type": "fs-uae",
+...
+            "sourceFileMap": {
+                "my/old/path": "my/new/path/"
+            }
+...
+        },
+    ]
+````
