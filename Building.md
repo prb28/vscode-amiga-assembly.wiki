@@ -63,3 +63,22 @@ There is a output window to see the raw output from the compiler and linker.
 |excludes| files to exclude from the link|
 |exefilename| Output executable file linked|
 |options| build options sent to VLINK, see the [vlink site](http://sun.hasenbraten.de/vlink/index.php?view=main) for more informations|
+
+## Create a default Build task
+Create a custom task un vscode (or a .vscode/tasks.json) and add:
+'''
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Amiga Build",
+            "type": "process",
+            "command": "${command:amiga-assembly.build-vasm-workspace}",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        }
+    ]
+}
+'''
