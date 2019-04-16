@@ -15,6 +15,7 @@
 - [Formatter](Formatter)
 - [ADF disk file](ADFTools)
 - [List used registers](UsedRegisters)
+- [Data Generator](DataGenerator)
 ### Helpers
 - [FAQ](FAQ)
 - [Prebuilt binaries](Prebuilt-binaries)
