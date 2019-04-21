@@ -6,6 +6,7 @@
 - [Capstone](http://www.capstone-engine.org/) from Nguyen Anh Quynh (and other contributors) - [sources](https://github.com/aquynh/capstone)
 - [ADFTools](https://github.com/bos4711/adftools) tools to create and modify the ADF disk files from Rikard Bosnjakovic.
 - [ADFLib](https://github.com/lclevy/ADFlib) Library from Laurent Clévy used by the ADFTools.
+- [ilbm.js](https://github.com/wiesmann/ilbm.js) Library from Matthias Wiesmann.
 
 ## Documentation sources
 - Amiga development: http://amiga-dev.wikidot.com/information:hardware
@@ -38,6 +39,7 @@ and many others, see the [package.json](https://github.com/prb28/vscode-amiga-as
 - Travis: https://travis-ci.org/
 - appveyor: https://ci.appveyor.com/
 - coveralls: https://coveralls.io/
+- SonarCloud: https://sonarcloud.io
 
 ## Screen capture
 - licecap: https://www.cockos.com/licecap/

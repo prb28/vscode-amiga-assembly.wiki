@@ -16,6 +16,7 @@
 - [ADF disk file](ADFTools)
 - [List used registers](UsedRegisters)
 - [Data Generator](DataGenerator)
+- [IFF/ILBM Viewer](IFFViewer)
 ### Helpers
 - [FAQ](FAQ)
 - [Prebuilt binaries](Prebuilt-binaries)
