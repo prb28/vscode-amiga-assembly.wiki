@@ -61,6 +61,7 @@ There is a output window to see the raw output from the compiler and linker.
 |file| VLINK executable file with path|
 |includes| files to include in the link|
 |excludes| files to exclude from the link|
+|entrypoint| (_new in version 0.17.0_) first '.o' file to send to the liker: entry point of the program|
 |exefilename| Output executable file linked|
 |options| build options sent to VLINK, see the [vlink site](http://sun.hasenbraten.de/vlink/index.php?view=main) for more informations|
 
