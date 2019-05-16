@@ -1,5 +1,5 @@
 ## Disable FS-UAE mouse capture
-To disable de mouse capture by FS-UAE add the launch option (_.vscode/launch.json_):
+To disable the mouse capture by FS-UAE add the launch option (_.vscode/launch.json_):
 ```
 {
     "configurations": [
@@ -30,7 +30,7 @@ This is due to the way fs-uae deals with the copper emulation.
 Go to the "output" tab (menu: view/Output), if you select "Amiga Assembly" in the combo (in the Output tab view) you will see all the errors from vasm / vlink.
 
 ## The breakpoints are not resolved
-If you use a binary compiled from files in another workspace directory, the debug info may point to an unkhnown path. In this case, you'll have to set the replacement expressions in the launch configuration.
+If you use a binary compiled from files in another workspace directory, the debug info may point to an unknown path. In this case, you'll have to set the replacement expressions in the launch configuration.
 ```
     "configurations": [
         {
@@ -43,3 +43,17 @@ If you use a binary compiled from files in another workspace directory, the debu
         },
     ]
 ````
+
+## Gray screen and the debugger does not start
+The first section of the executable must be a code section. Please verify that the first object added to vlink contains your entry point. You may try some vlink options like ```-mrel``` to automatically merge sections, when there are PC-relative references between them.
+```
+    "amiga-assembly.vlink": {
+        "enabled": true,
+...
+        "options": [
+...
+            "-mrel"
+        ]
+    }
+}
+```

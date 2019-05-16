@@ -5,4 +5,8 @@
 
 [Pierre Chalamet](https://github.com/pchalamet) Fix for an issue.
 
+[Vincent Bénony](https://github.com/bSr43) Feature: *entrypoint* added to vlink
+
+[mithrendal](https://github.com/mithrendal) Feature #63: documentation for commodore libraries
+
 All the people who gave some feedback / bug reports and feature requests please see the [issues](https://github.com/prb28/vscode-amiga-assembly/issues) in github.
