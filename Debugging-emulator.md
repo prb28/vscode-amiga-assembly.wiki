@@ -74,6 +74,9 @@ The debugger communicates with the emulator with tcp/ip socket.
             "sourceFileMap": {
                 "Path/in/the/binary": "path/in/the/filesystem"
             },
+            "rootSourceFileMap": [
+                "my/other/source/path"
+            ],
             "emulatorWorkingDir": "."
         }
     ]
@@ -95,4 +98,5 @@ The debugger communicates with the emulator with tcp/ip socket.
 |emulator| File (with path) to the emulator binary|
 |program| Program file to launch|
 |sourceFileMap| Sources paths replacements (usefull if the build was done in a another directory)|
+|rootSourceFileMap| _new in version 0.17.0_ Additional paths for sources|
 |options| Options to send to the emulator (see fs-uae options)|
