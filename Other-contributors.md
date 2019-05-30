@@ -9,4 +9,6 @@
 
 [mithrendal](https://github.com/mithrendal) Feature #63: documentation for commodore libraries
 
+[gljubojevic](https://github.com/gljubojevic) AsmONE compatibility
+
 All the people who gave some feedback / bug reports and feature requests please see the [issues](https://github.com/prb28/vscode-amiga-assembly/issues) in github.
