@@ -17,6 +17,7 @@
 - [List used registers](UsedRegisters)
 - [Data Generator](DataGenerator)
 - [IFF/ILBM Viewer](IFFViewer)
+- [Misc editor settings](MiscSettings)
 ### Helpers
 - [FAQ](FAQ)
 - [Prebuilt binaries](Prebuilt-binaries)
