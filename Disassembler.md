@@ -1,6 +1,6 @@
 _new in version 0.7.0_
 ## Prerequisites
-The [Captone](https://github.com/aquynh/capstone) **cstool** executable must have been compiled to your os with the m68k enabled.
+The [Capstone](https://github.com/aquynh/capstone) **cstool** executable must have been compiled to your os with the m68k enabled.
 
 ## Configure capstone path
 
@@ -12,7 +12,7 @@ The [Captone](https://github.com/aquynh/capstone) **cstool** executable must hav
 
 ## Disassemble memory during debugging
 
-During the debugging it is possible de disassemeble a memory block see the [debugging](Debugging-emulator) page.
+During the debugging it is possible de disassemble a memory block see the [debugging](Debugging-emulator) page.
 
 ## Disassemble the copper list during debugging
 _new in version 0.10.0_

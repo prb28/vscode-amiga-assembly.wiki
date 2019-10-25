@@ -18,7 +18,7 @@ Steps:
 |expression| Mathematical expression (all functions from Math javascript library are accessible|
 |startValue| Start value for the variable|
 |endValue| End value for the variable|
-|step|Step for the varaible increment|
+|step|Step for the variable increment|
 |outputType|Output type in (B)yte, (W)ord or (L)ong - will generate the dc.(b\|w\|l)|
 |outputInHex|If true the output values will be in hex|
 |valuesPerLine|Count of values in one line of data|

@@ -14,8 +14,8 @@ _new in version 0.14.0_
 You may debug the copper list like a normal assembly program and add breakpoints. Some fs-uae internals make the stepping jump over some lines, and the breakpoints may be hit after the selected line.
 
 ## Debugger commands
-- '$' is used for the addresse of a symbol
-- '#' is used for the addresse pointed by a symbol
+- '$' is used for the address of a symbol
+- '#' is used for the address pointed by a symbol
 
 ### Memory dump
 - **m** _address_, _size_[, _wordSizeInBytes_, _rowSizeInWords_, _ab_] with  _a_: show ascii output, _b_: show bytes output
@@ -86,7 +86,7 @@ The debugger communicates with the emulator with tcp/ip socket.
 |option|description|
 | ---|--- |
 |type| 'fs-uae' for the fs-uae emulator|
-|request| type of debuging method must be 'launch'|
+|request| type of debugging method must be 'launch'|
 |name| Name of the configuration|
 |stopOnEntry| If true the program will stop on the first instruction|
 |serverName| Name of the server containing the fs-uae emulator |
@@ -97,6 +97,6 @@ The debugger communicates with the emulator with tcp/ip socket.
 |buildWorkspace| If true the workspace will be built before the run|
 |emulator| File (with path) to the emulator binary|
 |program| Program file to launch|
-|sourceFileMap| Sources paths replacements (usefull if the build was done in a another directory)|
+|sourceFileMap| Sources paths replacements (useful if the build was done in a another directory)|
 |rootSourceFileMap| _new in version 0.17.0_ Additional paths for sources|
 |options| Options to send to the emulator (see fs-uae options)|

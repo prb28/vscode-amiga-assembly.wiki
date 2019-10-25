@@ -11,6 +11,6 @@ _new in version 0.5.0_
 
 ![Replacing the text by the result](images/evaluateselrepl.gif)
 
-## Evaluation in realtime in the status bar
+## Evaluation in real time in the status bar
 
-![Evaluation in realtime](images/evaluatert.gif)
+![Evaluation in real time](images/evaluatert.gif)

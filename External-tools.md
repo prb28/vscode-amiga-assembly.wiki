@@ -1,4 +1,4 @@
-The extension can be used without external binaries. But some features are only supported if there are the asociated binary files.
+The extension can be used without external binaries. But some features are only supported if there are the associated binary files.
 
 ## Busy man solution
 There are some binaries that I've built for test: [binaries](Prebuilt-binaries).
@@ -13,7 +13,7 @@ There are some binaries that I've built for test: [binaries](Prebuilt-binaries).
 ## Debugging
 The remote debugging option is not merged in the current release of FS-UAE, you must compile the fork from one of these locations:
 - [Daniel Collin version](https://github.com/emoon/fs-uae) with gdb remote protocol
-- [My work in progress version](https://github.com/prb28/fs-uae) with the latests modifications, may need to have the latest devlopment plugin installed
+- [My work in progress version](https://github.com/prb28/fs-uae) with the latests modifications, may need to have the latest development plugin installed
 
 ## Disassembler
 - [Capstone](http://www.capstone-engine.org/): the cstool binary is called to disassemble, it must be a version with m68k support.

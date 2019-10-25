@@ -35,7 +35,7 @@ Setup:
 Now you can launch the build :
 - Saving a file will produce a file in the build directory : 'build/myfile.o'.
 - or Ctrl + Shift + P (or Command + Shift + P on Mac), and then search for Build Workspace: all the files will be built and the executable will be created.
-- or click on the "Build" button on the satus bar to build the workspace.
+- or click on the "Build" button on the status bar to build the workspace.
 
 ![Output window screenshot](images/buildworkspace.gif)
 
@@ -52,7 +52,7 @@ There is a output window to see the raw output from the compiler and linker.
 | ---|--- |
 |enabled| Enables the build with VASM|
 |file| VASM executable file with path|
-|options| build options sent to VASM, see the [documentation](http://www.ibaug.de/vasm/doc/vasm.pdf) or [this](http://sun.hasenbraten.de/vasm/index.php?view=main) for more informations|
+|options| build options sent to VASM, see the [documentation](http://www.ibaug.de/vasm/doc/vasm.pdf) or [this](http://sun.hasenbraten.de/vasm/index.php?view=main) for more information|
 
 ### VLINK
 |option|description|
@@ -63,7 +63,7 @@ There is a output window to see the raw output from the compiler and linker.
 |excludes| files to exclude from the link|
 |entrypoint| (_new in version 0.17.0_) first '.o' file to send to the liker: entry point of the program|
 |exefilename| Output executable file linked|
-|options| build options sent to VLINK, see the [vlink site](http://sun.hasenbraten.de/vlink/index.php?view=main) for more informations|
+|options| build options sent to VLINK, see the [vlink site](http://sun.hasenbraten.de/vlink/index.php?view=main) for more information|
 
 ## Create a default Build task
 Create a custom task un vscode (or a .vscode/tasks.json) and add:

@@ -1,12 +1,12 @@
 _new in version 0.7.0_
-## Prerequisits
+## Prerequisites
 Install FS-UAE or at least get the [binary file](External-tools).
 
 ## Prepare the workspace
 ### Create a fs-uae _virtual disk drive_.
 This is only a directory that will host your program file and the startup script for the Amiga.
 
-Create diretories:
+Create directories:
 - fs-uae
 - fs-uae/hd0
 - fs-uae/hd0/s

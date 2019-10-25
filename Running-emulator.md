@@ -1,5 +1,5 @@
 _new in version 0.7.0_
-## Prerequisits
+## Prerequisites
 Install FS-UAE or at least get the [binary file](External-tools).
 
 ## Prepare the workspace
@@ -11,7 +11,7 @@ Follow [this wiki page](Prepare-emulator)
 ## Settings
 The RUN configuration will start the emulator with a configuration.
 
-The program must in set in the statupSequence file if you want it to start with the emulator.
+The program must in set in the Statup-Sequence file if you want it to start with the emulator.
 
 ```
 {
@@ -43,7 +43,7 @@ The program must in set in the statupSequence file if you want it to start with 
 |option|description|
 | ---|--- |
 |type| 'fs-uae-run' for the fs-uae emulator|
-|request| type of debuging method must be 'launch'|
+|request| type of debugging method must be 'launch'|
 |name| Name of the configuration|
 |trace| If true logs will be added to the output console|
 |emulatorWorkingDir| Working dir for the emulator run|
