@@ -45,7 +45,7 @@ You may debug the copper list like a normal assembly program and add breakpoints
 
 The debugger communicates with the emulator with tcp/ip socket.
 
-```
+```json
 {
     "version": "0.2.0",
     "configurations": [

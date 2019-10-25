@@ -13,7 +13,7 @@ The RUN configuration will start the emulator with a configuration.
 
 The program must in set in the Statup-Sequence file if you want it to start with the emulator.
 
-```
+```json
 {
     "version": "0.2.0",
     "configurations": [

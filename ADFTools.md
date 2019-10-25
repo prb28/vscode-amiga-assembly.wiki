@@ -6,7 +6,7 @@ This option will create and bootable ADF file from a directory where your produc
 
 ## Settings
 
-```
+```json
 {
 	"settings": {
 		"amiga-assembly.adfgenerator": {

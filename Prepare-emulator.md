@@ -19,7 +19,7 @@ myprogram
 
 ### Configure vlink linker to output the program in the destination directory
 Edit the vlink setting:
-```
+```json
 "amiga-assembly.vlink": {
     "enabled": true,
     "file": "my/path/to/vlink",

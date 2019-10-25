@@ -6,7 +6,7 @@ Setup:
 - Download sources and compile VASM : http://sun.hasenbraten.de/vasm/index.php?view=compile
 - Download sources and compile VLINK : http://sun.hasenbraten.de/vlink/index.php?view=compile
 - Configure Amiga Assembly (**don't forget to enable VASM and VLINK**):
-```
+```json
 {
     "amiga-assembly.vasm": {
         "enabled": true,
@@ -86,7 +86,7 @@ Create a custom task un vscode (or a .vscode/tasks.json) and add:
 
 ## Adding pre and post build tasks
 This can be done with vscode tasks, create a .vscode/tasks.json with:
-```
+```json
 {
     "version": "2.0.0",
     "tasks": [

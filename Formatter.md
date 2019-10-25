@@ -15,7 +15,7 @@ The assembly language will be formatted with the standard shortcuts :
 
 ## Format on typing
 - Activate option formatOnType in the settings
-```
+```json
 {
     ...
     "editor.formatOnType": true,
@@ -35,7 +35,7 @@ The assembly language will be formatted with the standard shortcuts :
 _new in version 0.12.0_
 - In the workspace or folder settings
 
-```
+```json
 {
     ...
     "amiga-assembly.format.preferredCommentPosition": 80,

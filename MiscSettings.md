@@ -7,7 +7,7 @@ When the mouse is over a number or a variable a numerical value popup appears.
 It can be modified in the settings.
 
 - The format setting
-```
+```json
 {
     ...
     "amiga-assembly.hover.numberDisplayFormat": "#`@dec@` - $`@hex@` - %`@bin@` @ascii@"

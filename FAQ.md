@@ -1,6 +1,6 @@
 ## Disable FS-UAE mouse capture
 To disable the mouse capture by FS-UAE add the launch option (_.vscode/launch.json_):
-```
+```json
 {
     "configurations": [
         {
@@ -31,7 +31,7 @@ Go to the "output" tab (menu: view/Output), if you select "Amiga Assembly" in th
 
 ## The breakpoints are not resolved
 If you use a binary compiled from files in another workspace directory, the debug info may point to an unknown path. In this case, you'll have to set the replacement expressions in the launch configuration.
-```
+```json
     "configurations": [
         {
             "type": "fs-uae",
@@ -46,7 +46,7 @@ If you use a binary compiled from files in another workspace directory, the debu
 
 ## Gray screen and the debugger does not start
 The first section of the executable must be a code section. Please verify that the first object added to vlink contains your entry point. You may try some vlink options like ```-mrel``` to automatically merge sections, when there are PC-relative references between them.
-```
+```json
     "amiga-assembly.vlink": {
         "enabled": true,
 ...
@@ -57,3 +57,19 @@ The first section of the executable must be a code section. Please verify that t
     }
 }
 ```
+
+## The output binary is not updated when I *run* or *debug* my program
+Please verify in the launch configuration that you have this options set:
+```json
+    "buildWorkspace":true
+```
+
+## When starting, the emulator runs "twice" before returning to the ide
+
+**i.e. after clicking left mouse button to exit gencop, it reboots and runs gencop, and I have to click left mouse button again.**
+
+This is due to the difference between the debug and release launch.
+
+In Run mode there is no injection so the binary is launched by the Startup-Sequence. In the fs-uae Debug mode the binary is injected in fs-uae at initialization before the Startup-Sequence started. So when it's done the normal amiga emulation start with a startup-sequence and re-runs the gencop binary.
+
+If you don't want it in debug, remove the gencop line in Startup-Sequence file and keep UAEquit call (to have a gentle exit). 
