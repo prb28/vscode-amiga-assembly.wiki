@@ -12,7 +12,7 @@ To disable the mouse capture by FS-UAE add the launch option (_.vscode/launch.js
             ],
             ...
         }
-    }
+    ]
 }
 ```
 ## The debugger does not hit a breakpoint
