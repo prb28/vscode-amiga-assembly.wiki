@@ -46,6 +46,13 @@ There is a output window to see the raw output from the compiler and linker.
 ![Diagnostics screenshot](images/diagnostics.gif)
 
 ## Settings
+### Global
+
+|option|description|
+| ---|--- |
+|buildDir| (_new in version 0.19.0_) Specifies the path to the build directory|
+|tmpDir| (_new in version 0.19.0_) Specifies the path to the temporary build directory|
+
 ### VASM
 
 |option|description|
@@ -62,12 +69,22 @@ There is a output window to see the raw output from the compiler and linker.
 |includes| files to include in the link|
 |excludes| files to exclude from the link|
 |entrypoint| (_new in version 0.17.0_) first '.o' file to send to the liker: entry point of the program|
-|exefilename| Output executable file linked|
+|exefilename| Output executable file linked relative to the build dir|
 |options| build options sent to VLINK, see the [vlink site](http://sun.hasenbraten.de/vlink/index.php?view=main) for more information|
+
+## Configure the build dir and temporary build dir
+```json
+{
+    "amiga-assembly.buildDir": "build",
+    "amiga-assembly.tmpDir": "/tmp",
+}
+```
+
+If it is a relative path it will be considered from the first folder in workspace.
 
 ## Create a default Build task
 Create a custom task un vscode (or a .vscode/tasks.json) and add:
-'''
+```json
 {
     "version": "2.0.0",
     "tasks": [
@@ -82,7 +99,7 @@ Create a custom task un vscode (or a .vscode/tasks.json) and add:
         }
     ]
 }
-'''
+```
 
 ## Adding pre and post build tasks
 This can be done with vscode tasks, create a .vscode/tasks.json with:
