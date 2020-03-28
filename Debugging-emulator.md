@@ -32,6 +32,34 @@ You may debug the copper list like a normal assembly program and add breakpoints
 
     example: `m ${pc},10,d`
 
+----
+#### Example
+if `copperlist` is a symbol indicating address $1fc (after program load) and containing value $5f0.
+```assembly
+copperlist:   DC.L        $5f0
+```
+There is different ways to set the starting address of a memory dump:
+- using the memory address: m 01fc,300, 2, 5 will dump starting at $01fc
+- starting with `${copperlist}`: will dump using starting at `copperlist` address (position of the symbol in memory) -> $1fc
+- starting with `#{copperlist}`: will dump using starting at copperlist value (value of the `copperlist` symbol in memory -> $5f0
+
+To have the memory grouped by 2 bytes with 5 groups by line:
+```
+m #{copperlist},300, 2, 5
+```
+This will display:
+```
+>01fc 0000 0100 0200 0180 | .ü........
+     00005850:01fc 0000 0100 0200 0180 | .ü........
+     0000585a:0349 2b07 fffe 0180 056c | .I+.ÿþ...l
+     00005864:2c07 fffe 0180 0113 8007 | ,.ÿþ......
+```
+----
+**All the memory dumps commands can be added to the WATCH view**
+
+![Debug screenshot](images/debug_screenshot.png)
+
+
 ### Set Memory
 
 - **M** _address_=_bytes_
