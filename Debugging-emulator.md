@@ -55,8 +55,9 @@ This will display:
      00005864:2c07 fffe 0180 0113 8007 | ,.ÿþ......
 ```
 ----
-**All the memory dumps commands can be added to the WATCH view**
-**It will display the updates in real time**
+#### The memory dumps commands can be added to the WATCH view
+It will display the updates in real time
+
 ![Debug screenshot](images/debug_screenshot.png)
 
 
