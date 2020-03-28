@@ -56,7 +56,7 @@ This will display:
 ```
 ----
 **All the memory dumps commands can be added to the WATCH view**
-
+**It will display the updates in real time**
 ![Debug screenshot](images/debug_screenshot.png)
 
 
