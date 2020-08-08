@@ -13,4 +13,6 @@
 
 [geijer](https://github.com/geijer) Makefile examples and feedback for vbcc workspace
 
+[Yann Cebron](https://github.com/YannCebron) Helped to format the [markdown instructions documentation](https://github.com/prb28/m68k-instructions-documentation) 
+
 All the people who gave some feedback / bug reports and feature requests please see the [issues](https://github.com/prb28/vscode-amiga-assembly/issues) in github.
