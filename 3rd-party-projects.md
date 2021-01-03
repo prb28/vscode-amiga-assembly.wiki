@@ -2,11 +2,14 @@
 - MathCalc from [Pavel Ivashkov](https://github.com/paiv): a parser for basic mathematical expressions From here: https://paiv.github.io/blog/2016/03/23/js-calc.html
 - [VASM](http://sun.hasenbraten.de/vasm/index.php?view=main), [VLINK](http://sun.hasenbraten.de/vlink/index.php?view=main) and [VBCC](http://sun.hasenbraten.de/vbcc/index.php?view=main) from Volker Barthelmann and Frank Wille : compilation and linking for amiga m68k
 - [FS-UAE](https://fs-uae.net/) from Frode Solheim (and other contributors) - [sources](https://github.com/FrodeSolheim/fs-uae) - [Daniel Collin version with gdb remote protocol](https://github.com/emoon/fs-uae)
-- [WINUAE](http://www.winuae.net/) from Toni Wilen (and other contributors)  - [sources](https://github.com/tonioni/WinUAE)
+- [WinUAE](http://www.winuae.net/) from Toni Wilen (and other contributors)  - [sources](https://github.com/tonioni/WinUAE)
 - [Capstone](http://www.capstone-engine.org/) from Nguyen Anh Quynh (and other contributors) - [sources](https://github.com/aquynh/capstone)
 - [ADFTools](https://github.com/bos4711/adftools) tools to create and modify the ADF disk files from Rikard Bosnjakovic.
 - [ADFLib](https://github.com/lclevy/ADFlib) Library from Laurent Clévy used by the ADFTools.
 - [ilbm.js](https://github.com/wiesmann/ilbm.js) Library from Matthias Wiesmann.
+
+## Forums
+- English Amiga Board: http://eab.abime.net/index.php
 
 ## Documentation sources
 - Amiga development: http://amiga-dev.wikidot.com/information:hardware
@@ -40,11 +43,13 @@ and many others, see the [package.json](https://github.com/prb28/vscode-amiga-as
 - appveyor: https://ci.appveyor.com/
 - coveralls: https://coveralls.io/
 - SonarCloud: https://sonarcloud.io
+- Azure pipelines : https://azure.microsoft.com/fr-fr/services/devops/pipelines/
 
 ## Screen capture
 - licecap: https://www.cockos.com/licecap/
 
 ## Alternatives
+- The Amiga C/C++ Compile, Debug & Profile extension: https://marketplace.visualstudio.com/items?itemName=BartmanAbyss.amiga-debug
 - m68k vscode plugin from Steven Tattersall: https://marketplace.visualstudio.com/items?itemName=steventattersall.m68k
 - Calculator plugin from Lixquid: https://marketplace.visualstudio.com/items?itemName=lixquid.calculator
 

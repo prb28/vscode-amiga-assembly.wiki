@@ -18,13 +18,13 @@ To disable the mouse capture by FS-UAE add the launch option (_.vscode/launch.js
 ## The debugger does not hit a breakpoint
 Please verify:
 - You have at least a 0.7 version extension installed
-- FS-UAE is a [custom build](External-tools) with the remote debugger (try with the [prebuilt binaries](Prebuilt-binaries)).
+- FS-UAE Or WinUAE is a [custom build](External-tools) with the remote debugger (try with the [prebuilt binaries](Prebuilt-binaries)).
 
 ## The copper debugger does not stop in each line
-This is due to the way fs-uae deals with the copper emulation.
+This is due to the way the emulator deals with the copper emulation.
 
 ## The copper breakpoint is hit on a wrong line
-This is due to the way fs-uae deals with the copper emulation.
+This is due to the way the emulator deals with the copper emulation.
 
 ## The message "Build aborted: there are compile errors" appears, what's happening ?
 Go to the "output" tab (menu: view/Output), if you select "Amiga Assembly" in the combo (in the Output tab view) you will see all the errors from vasm / vlink.
@@ -34,7 +34,6 @@ If you use a binary compiled from files in another workspace directory, the debu
 ```json
     "configurations": [
         {
-            "type": "fs-uae",
 ...
             "sourceFileMap": {
                 "my/old/path": "my/new/path/"
@@ -42,7 +41,7 @@ If you use a binary compiled from files in another workspace directory, the debu
 ...
         },
     ]
-````
+```
 
 ## Gray screen and the debugger does not start
 The first section of the executable must be a code section. Please verify that the first object added to vlink contains your entry point. You may try some vlink options like ```-mrel``` to automatically merge sections, when there are PC-relative references between them.
@@ -61,10 +60,10 @@ The first section of the executable must be a code section. Please verify that t
 ## The output binary is not updated when I *run* or *debug* my program
 Please verify in the launch configuration that you have this options set:
 ```json
-    "buildWorkspace":true
+    "buildWorkspace": true
 ```
 
-## When starting, the emulator runs "twice" before returning to the ide
+## When starting, the FS-UAE runs "twice" before returning to the ide
 
 **i.e. after clicking left mouse button to exit gencop, it reboots and runs gencop, and I have to click left mouse button again.**
 
@@ -72,4 +71,6 @@ This is due to the difference between the debug and release launch.
 
 In Run mode there is no injection so the binary is launched by the Startup-Sequence. In the fs-uae Debug mode the binary is injected in fs-uae at initialization before the Startup-Sequence started. So when it's done the normal amiga emulation start with a startup-sequence and re-runs the gencop binary.
 
-If you don't want it in debug, remove the gencop line in Startup-Sequence file and keep UAEquit call (to have a gentle exit). 
+If you don't want it in debug, remove the gencop line in Startup-Sequence file and keep UAEquit call (to have a gentle exit).
+
+This does not apply to WinUAE.

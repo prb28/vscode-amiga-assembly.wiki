@@ -1,6 +1,7 @@
 _new in version 0.7.0_
-## Prerequisits
-Build FS-UAE **version with remote debug** or at least get the [binary file](External-tools).
+## Prerequisites
+- Build FS-UAE **version with remote debug** or at least get the [binary file](External-tools).
+- Or Build WinUAE **version with remote debug** or at least get the [binary file](External-tools).
 
 ## Prepare the workspace
 Follow [this wiki page](Prepare-emulator)
@@ -74,6 +75,7 @@ It will display the updates in real time
 
 The debugger communicates with the emulator with tcp/ip socket.
 
+### Example for FS-UAE run
 ```json
 {
     "version": "0.2.0",
@@ -88,11 +90,11 @@ The debugger communicates with the emulator with tcp/ip socket.
             "trace": false,
             "startEmulator": true,
             "buildWorkspace": true,
-            "emulator": "${workspaceFolder}/bin/debian9_x64/fs-uae",
-            "program": "${workspaceFolder}/fs-uae/hd0/gencop",
+            "emulator": "${workspaceFolder}/bin/fs-uae",
+            "program": "${workspaceFolder}/uae/dh0/gencop",
             "options": [
                 "--chip_memory=1024",
-                "--hard_drive_0=${workspaceFolder}/fs-uae/hd0",
+                "--hard_drive_0=${workspaceFolder}/uae/dh0",
                 "--joystick_port_1=none",
                 "--amiga_model=A1200",
                 "--slow_memory=1792",
@@ -107,6 +109,32 @@ The debugger communicates with the emulator with tcp/ip socket.
                 "my/other/source/path"
             ],
             "emulatorWorkingDir": "."
+        },
+        {
+            "type": "winuae",
+            "request": "launch",
+            "name": "WinUAE Debug",
+            "buildWorkspace": true,
+            "stopOnEntry": false,
+            "serverName": "localhost",
+            "serverPort": 2345,
+            "startEmulator": true,
+            "trace": false,
+            "exceptionMask": 8188,
+            "emulatorStartDelay": 1500,
+            "emulator": "${workspaceFolder}/bin/winuae.exe",
+            "emulatorWorkingDir": "${workspaceFolder}/bin",
+            "program": "${workspaceFolder}/uae/dh0/gencop",
+            "options": [
+                "-s",
+                "quickstart=a500,1",
+                "-s",
+                "filesystem=rw,dh0:${workspaceFolder}\\uae\\dh0",
+                "-s",
+                "debugging_trigger=SYS:gencop",
+                "-s",
+                "debugging_features=gdbserver"
+            ]
         }
     ]
 }
@@ -120,7 +148,7 @@ The debugger communicates with the emulator with tcp/ip socket.
 |stopOnEntry| If true the program will stop on the first instruction|
 |serverName| Name of the server containing the fs-uae emulator |
 |serverPort| Socket port number opened for debug by the emulator|
-|trace| If true logs will be added to the output console|
+|trace| If true logs will be added to the output console (communication protocol)|
 |startEmulator| If true the emulator is started (false is use to debug the fs-uae emulator) |
 |emulatorWorkingDir| Working dir for the emulator run|
 |buildWorkspace| If true the workspace will be built before the run|
@@ -129,3 +157,46 @@ The debugger communicates with the emulator with tcp/ip socket.
 |sourceFileMap| Sources paths replacements (useful if the build was done in a another directory)|
 |rootSourceFileMap| _new in version 0.17.0_ Additional paths for sources|
 |options| Options to send to the emulator (see fs-uae options)|
+|exceptionMask| _new in version 0.21_ Binary mask to trigger exceptions catch during debug (see table below)|
+|emulatorStartDelay| _new in version 0.21_ Delay before starting the emulator|
+
+
+### Traps (68000 Exception Vector Numbers - [source](https://wiki.amigaos.net/wiki/Exec_Tasks#Task_Exceptions))
+
+|Bit|description|
+| ---|--- |
+|2|Bus error 	access of nonexistent memory|
+|3|Address error 	long/word access of odd address (68000)|
+|4|Illegal instruction 	illegal opcode (other than Axxx or Fxxx)|
+|5|Zero divide 	processor division by zero|
+|6|CHK instruction 	register bounds error trap by CHK|
+|7|TRAPV instruction 	overflow error trap by TRAPV|
+|8|Privilege violation 	user execution of supervisor opcode|
+|9|Trace 	status register TRACE bit trap|
+|10|Line 1010 emulator 	execution of opcode beginning with $A|
+|11|Line 1111 emulator 	execution of opcode beginning with $F|
+|32-47|Trap instructions 	TRAP N instruction where N = 0 to 15|
+
+## WinUAE configuration details
+
+WinUAE runtime configuration is the concatenation of two things : the `bin\default.uae` file and the `vscode\launch.json` options.
+- Example of default.uae :
+```ini
+use_gui=no
+win32.start_not_captured=yes
+win32.nonotificationicon=yes
+boot_rom_uae=min
+cpu_cycle_exact=true
+cpu_memory_cycle_exact=true
+blitter_cycle_exact=true
+cycle_exact=true
+input.config=1
+input.1.keyboard.0.friendlyname=WinUAE keyboard
+input.1.keyboard.0.name=NULLKEYBOARD
+input.1.keyboard.0.empty=false
+input.1.keyboard.0.disabled=false
+input.1.keyboard.0.button.41.GRAVE=SPC_SINGLESTEP.0
+input.1.keyboard.0.button.201.PREV=SPC_WARP.0
+```
+
+All these options can be mixed and a better comprehension of [WinUAE](https://www.winuae.net/) can be useful.

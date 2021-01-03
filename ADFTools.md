@@ -11,7 +11,7 @@ This option will create and bootable ADF file from a directory where your produc
 	"settings": {
 		"amiga-assembly.adfgenerator": {
 			"ADFToolsParentDir": "bin",
-			"sourceRootDir": "fs-uae/hd0",
+			"sourceRootDir": "uae/dh0",
 			"outputADFFile": "./build/disk.adf",
 			"includes": "**/*",
 			"excludes": "**/.*",

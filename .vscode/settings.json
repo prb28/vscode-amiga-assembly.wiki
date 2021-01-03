@@ -1,20 +1,4 @@
 {
-    "workbench.colorCustomizations": {
-        "activityBar.background": "#747fd8",
-        "activityBar.activeBorder": "#eab4ba",
-        "activityBar.foreground": "#15202b",
-        "activityBar.inactiveForeground": "#15202b99",
-        "activityBarBadge.background": "#eab4ba",
-        "activityBarBadge.foreground": "#15202b",
-        "titleBar.activeBackground": "#4c5acd",
-        "titleBar.inactiveBackground": "#4c5acd99",
-        "titleBar.activeForeground": "#e7e7e7",
-        "titleBar.inactiveForeground": "#e7e7e799",
-        "statusBar.background": "#4c5acd",
-        "statusBarItem.hoverBackground": "#747fd8",
-        "statusBar.foreground": "#e7e7e7"
-    },
-    "peacock.color": "#4c5acd",
     "cSpell.words": [
         "Barthelmann",
         "Equit",
