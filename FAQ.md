@@ -74,3 +74,17 @@ In Run mode there is no injection so the binary is launched by the Startup-Seque
 If you don't want it in debug, remove the gencop line in Startup-Sequence file and keep UAEquit call (to have a gentle exit).
 
 This does not apply to WinUAE.
+
+## Since 0.21 the run configuration does not work
+
+In 0.21 the run configuration type changed from fs-uae-run to uae-run.
+
+Please check the type in the .vscode/launch.json:
+
+```json
+                "type": "uae-run",
+```
+
+## I try to build / run and nothing appends
+
+If you are on linux please check the authorizations of the binary files.

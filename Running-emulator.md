@@ -14,6 +14,8 @@ The RUN configuration will start the emulator with a configuration.
 
 The program must in set in the Statup-Sequence file if you want it to start with the emulator.
 
+**In 0.21 the run configuration type changed from fs-uae-run to uae-run.**
+
 ```json
 {
     "version": "0.2.0",
