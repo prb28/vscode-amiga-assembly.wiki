@@ -85,6 +85,6 @@ Please check the type in the .vscode/launch.json:
                 "type": "uae-run",
 ```
 
-## I try to build / run and nothing appends
+## I try to build / run and nothing happens
 
 If you are on linux please check the authorizations of the binary files.
