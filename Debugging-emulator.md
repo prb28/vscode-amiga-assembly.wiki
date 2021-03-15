@@ -21,7 +21,7 @@ You may debug the copper list like a normal assembly program and add breakpoints
 ### Memory dump
 - **m** _address_, _size_[, _wordSizeInBytes_, _rowSizeInWords_, _ab_] with  _a_: show ascii output, _b_: show bytes output
 
-    example: `m 5c50,10,2,4`
+    example: `m $5c50,10,2,4`
 
 - **m** $|#{_register_|_symbol_}, _size_[, _wordSizeInBytes_, _rowSizeInWords_]
 
@@ -65,7 +65,7 @@ It will display the updates in real time
 ### Set Memory
 
 - **M** _address_=_bytes_
-    example: `M 5c50=0ff534`
+    example: `M $5c50=0ff534`
 
 - **M** ${_register_|_symbol_}=_bytes_
     example: `M ${mycopperlabel}=0ff534`
