@@ -83,6 +83,29 @@ There is a output window to see the raw output from the compiler and linker.
 If it is a relative path it will be considered from the first folder in workspace.
 
 ## Create a default Build task
+
+### For version 0.22 and upper
+
+Create a custom task un vscode (or a .vscode/tasks.json) and add:
+```json
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"type": "amigaassembly",
+			"problemMatcher": [],
+			"label": "amigaassembly: build",
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			}
+		}
+	]
+}
+```
+
+### Before version 0.21
+
 Create a custom task un vscode (or a .vscode/tasks.json) and add:
 ```json
 {

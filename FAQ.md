@@ -1,3 +1,7 @@
+## Something is wrong after a version update
+
+Please look at the [breaking changes](BreakingChanges) page. 
+
 ## Disable FS-UAE mouse capture
 To disable the mouse capture by FS-UAE add the launch option (_.vscode/launch.json_):
 ```json
@@ -87,4 +91,28 @@ Please check the type in the .vscode/launch.json:
 
 ## I try to build / run and nothing happens
 
-If you are on linux please check the authorizations of the binary files.
+- If you are on linux please check the authorizations of the binary files.
+- Select the "OUTPUT" tab and in the combo select "Amiga Assembly" you will get some logs that might be interesting.
+
+## Home can I print the custom register values
+
+For the custom registers you can add to the watch:
+- `m $dff180,4`
+
+or
+
+- `m ${COLOR00},4`
+
+For all the registers at once:
+- `m $dff000,512,4,1`
+```
+000002f0 | ...ð
+00dff000: 000002f0 | ...ð
+00dff004: a0001cca | ...Ê
+...
+00dff1f0: 00000000 | ....
+00dff1f4: 00000000 | ....
+00dff1f8: 00008000 | ....
+00dff1fc: 0000ff3a | ..ÿ:
+```
+

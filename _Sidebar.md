@@ -20,6 +20,7 @@
 - [Misc editor settings](MiscSettings)
 ### Helpers
 - [FAQ](FAQ)
+- [Breaking changes](BreakingChanges)
 - [Prebuilt binaries](Prebuilt-binaries)
 - [Example workspace](Example-workspace)
 ### Miscellaneous
