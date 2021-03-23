@@ -77,7 +77,7 @@ The debugger communicates with the emulator with tcp/ip socket.
 
 ### Example for FS-UAE run
 
-#### After version 0.22
+#### From version 0.22
 ```json
 {
     "version": "0.2.0",
