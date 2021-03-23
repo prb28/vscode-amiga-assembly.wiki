@@ -2,6 +2,7 @@
     "cSpell.words": [
         "Barthelmann",
         "Equit",
+        "Fhunk",
         "Frode",
         "ILBM",
         "Ivashkov",
@@ -15,12 +16,15 @@
         "adfcreate",
         "adfgenerator",
         "adfinst",
+        "amigaassembly",
         "bblock",
         "bootable",
         "gencop",
+        "linedebug",
         "moveq",
         "mrel",
         "vasm",
+        "vasmm",
         "vlink"
     ]
 }

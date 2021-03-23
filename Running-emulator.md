@@ -12,7 +12,7 @@ Follow [this wiki page](Prepare-emulator)
 ## Settings
 The RUN configuration will start the emulator with a configuration.
 
-The program must in set in the Statup-Sequence file if you want it to start with the emulator.
+The program must in set in the Startup-Sequence file if you want it to start with the emulator.
 
 **In 0.21 the run configuration type changed from fs-uae-run to uae-run.**
 **In 0.22 the buildWorkspace parameter has been replaced by a preLaunchTask.**
