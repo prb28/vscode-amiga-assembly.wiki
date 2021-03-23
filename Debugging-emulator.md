@@ -76,6 +76,73 @@ It will display the updates in real time
 The debugger communicates with the emulator with tcp/ip socket.
 
 ### Example for FS-UAE run
+
+#### After version 0.22
+```json
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "fs-uae",
+            "request": "launch",
+            "name": "LINUX Debug",
+            "stopOnEntry": true,
+            "serverName": "localhost",
+            "serverPort": 6860,
+            "trace": false,
+            "startEmulator": true,
+            "emulator": "${workspaceFolder}/bin/fs-uae",
+            "program": "${workspaceFolder}/uae/dh0/gencop",
+            "options": [
+                "--chip_memory=1024",
+                "--hard_drive_0=${workspaceFolder}/uae/dh0",
+                "--joystick_port_1=none",
+                "--amiga_model=A1200",
+                "--slow_memory=1792",
+                "--remote_debugger=200",
+                "--use_remote_debugger=true",
+                "--automatic_input_grab=0"
+            ],
+            "sourceFileMap": {
+                "Path/in/the/binary": "path/in/the/filesystem"
+            },
+            "rootSourceFileMap": [
+                "my/other/source/path"
+            ],
+            "emulatorWorkingDir": ".",
+            "preLaunchTask": "amigaassembly: build"
+        },
+        {
+            "type": "winuae",
+            "request": "launch",
+            "name": "WinUAE Debug",
+            "stopOnEntry": false,
+            "serverName": "localhost",
+            "serverPort": 2345,
+            "startEmulator": true,
+            "trace": false,
+            "exceptionMask": 8188,
+            "emulatorStartDelay": 1500,
+            "emulator": "${workspaceFolder}/bin/winuae.exe",
+            "emulatorWorkingDir": "${workspaceFolder}/bin",
+            "program": "${workspaceFolder}/uae/dh0/gencop",
+            "options": [
+                "-s",
+                "quickstart=a500,1",
+                "-s",
+                "filesystem=rw,dh0:${workspaceFolder}\\uae\\dh0",
+                "-s",
+                "debugging_trigger=SYS:gencop",
+                "-s",
+                "debugging_features=gdbserver"
+            ],
+            "preLaunchTask": "amigaassembly: build"
+        }
+    ]
+}
+```
+
+#### Before version 0.21
 ```json
 {
     "version": "0.2.0",
@@ -151,7 +218,7 @@ The debugger communicates with the emulator with tcp/ip socket.
 |trace| If true logs will be added to the output console (communication protocol)|
 |startEmulator| If true the emulator is started (false is use to debug the fs-uae emulator) |
 |emulatorWorkingDir| Working dir for the emulator run|
-|buildWorkspace| If true the workspace will be built before the run|
+|buildWorkspace| If true the workspace will be built before the run  __deleted in version 0.22.0__|
 |emulator| File (with path) to the emulator binary|
 |program| Program file to launch|
 |sourceFileMap| Sources paths replacements (useful if the build was done in a another directory)|
@@ -159,6 +226,7 @@ The debugger communicates with the emulator with tcp/ip socket.
 |options| Options to send to the emulator (see fs-uae options)|
 |exceptionMask| _new in version 0.21_ Binary mask to trigger exceptions catch during debug (see table below)|
 |emulatorStartDelay| _new in version 0.21_ Delay before starting the emulator|
+|preLaunchTask| _new in version 0.22_ (replacement of buildWorkspace) : Set to "amigaassembly: build" to build the workspace before launch|
 
 
 ### Traps (68000 Exception Vector Numbers - [source](https://wiki.amigaos.net/wiki/Exec_Tasks#Task_Exceptions))
