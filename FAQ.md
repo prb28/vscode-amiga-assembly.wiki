@@ -116,3 +116,62 @@ For all the registers at once:
 00dff1fc: 0000ff3a | ..ÿ:
 ```
 
+## vasmm68k_mot not found on Osx
+Error : 
+
+```
+Cannot find bin/vasmm68k_mot : spawn bin/vasmm68k_mot ENOENT
+Source: Amiga Assembly (Extension)
+```
+Edit the `*.code-workspace` file and set absolute paths to the binaries.
+
+```
+	"folders": [
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+        ...
+		"amiga-assembly.vasm": {
+			"file": "bin/vasmm68k_mot",
+		},
+        ...
+	}
+}
+```
+
+}
+
+So instead e.g.
+
+```			"file": "bin/vasmm68k_mot",```
+
+put e.g. (where ever your project is located) for all tools in bin
+
+```			"file": "/Users/myuser/myproject/bin/vasmm68k_mot",```
+
+Credits: [gljubojevic](https://github.com/gljubojevic) for this [workaround](https://github.com/prb28/vscode-amiga-assembly/issues/143).
+
+## Binaries not working on Osx
+
+The binaries are downloaded and not signed so they are in *quarantine* for osx until you accept the risk.
+In a terminal type :
+```
+cd to_my_bin_diretory_with_fsuae_vasm_etc
+find . | xargs xattr -r -d com.apple.quarantine 
+```
+
+Otherwise to download and prepare the binaries :
+``` 
+# download osx tools for Amiga Assembly extension
+echo "Downloading bin tools..."
+echo "NOTE: No need to set osx unknown developer attributes when bin tools downloaded like this"
+[ -d "bin" ] && rm -rf bin
+mkdir -p bin
+curl https://github.com/prb28/vscode-amiga-assembly/releases/download/0.21.1/osx.zip -L -o bin/osx.zip
+unzip -d ./bin ./bin/osx.zip
+rm ./bin/osx.zip
+```
+
+Credits: [asimilion](https://github.com/asimilon) and [gljubojevic](https://github.com/gljubojevic) for this [workaround](https://github.com/prb28/vscode-amiga-assembly/issues/143).
