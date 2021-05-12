@@ -24,5 +24,6 @@
 - [Prebuilt binaries](Prebuilt-binaries)
 - [Example workspace](Example-workspace)
 ### Miscellaneous
+- [Showcase](Showcase)
 - [3rd party projects](3rd-party-projects)
 - [Other contributors](Other-contributors)
