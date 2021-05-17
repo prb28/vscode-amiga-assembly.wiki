@@ -175,3 +175,8 @@ rm ./bin/osx.zip
 ```
 
 Credits: [asimilion](https://github.com/asimilon) and [gljubojevic](https://github.com/gljubojevic) for this [workaround](https://github.com/prb28/vscode-amiga-assembly/issues/143).
+
+## The emulator starts but it does not boot
+
+Try to activate the long paths in windows :
+[https://docs.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation?tabs=powershell](https://docs.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation?tabs=powershell)
