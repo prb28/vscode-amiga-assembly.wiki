@@ -180,3 +180,22 @@ Credits: [asimilion](https://github.com/asimilon) and [gljubojevic](https://gith
 
 Try to activate the long paths in windows :
 [https://docs.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation?tabs=powershell](https://docs.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation?tabs=powershell)
+
+# How can I use an alternate kickstart
+
+For fs-uae launch configuration add the parameter:
+- "--kickstart_file=C:/my_path_to_kickstarts/Kickstart1.3.rom"
+
+For winuae launch configuration add the parameter:
+- "-r", "C:/my_path_to_kickstarts/Kickstart1.3.rom"
+
+
+# How can I set the main source (entry point)
+Add the parameter __entrypoint__ to the vlink configuration:
+```json
+"vlink": {
+...
+    "entrypoint": "my_main_file.s",
+...
+},
+```
