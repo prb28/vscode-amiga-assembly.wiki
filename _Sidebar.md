@@ -3,7 +3,7 @@
 - [Getting started](Getting-started)
 - [External tools](External-tools)
 - [Building](Building)
-- [Preparing emulator](Prepare-emulator)
+- [Preparing workspace](Prepare-workspace)
 - [Running emulator](Running-emulator)
 - [Debugging emulator](Debugging-emulator)
 ### Features

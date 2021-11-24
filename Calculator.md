@@ -1,4 +1,4 @@
-_new in version 0.5.0_
+
 ## Simple calculator command
 
 ![Simple calculator command](images/calculator.gif)
@@ -16,6 +16,6 @@ _new in version 0.5.0_
 ![Evaluation in real time](images/evaluatert.gif)
 
 ## Apply a formula to numerical values
-_new in version 0.19.0_
+
 
 ![Evaluation in real time](images/applyForm.gif)

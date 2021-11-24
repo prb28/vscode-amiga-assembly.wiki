@@ -79,16 +79,6 @@ If you don't want it in debug, remove the gencop line in Startup-Sequence file a
 
 This does not apply to WinUAE.
 
-## Since 0.21 the run configuration does not work
-
-In 0.21 the run configuration type changed from fs-uae-run to uae-run.
-
-Please check the type in the .vscode/launch.json:
-
-```json
-                "type": "uae-run",
-```
-
 ## I try to build / run and nothing happens
 
 - If you are on linux please check the authorizations of the binary files.
@@ -181,7 +171,7 @@ Credits: [asimilion](https://github.com/asimilon) and [gljubojevic](https://gith
 Try to activate the long paths in windows :
 [https://docs.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation?tabs=powershell](https://docs.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation?tabs=powershell)
 
-# How can I use an alternate kickstart
+# How can I use an alternate kickstart?
 
 For fs-uae launch configuration add the parameter:
 - "--kickstart_file=C:/my_path_to_kickstarts/Kickstart1.3.rom"
@@ -190,7 +180,7 @@ For winuae launch configuration add the parameter:
 - "-r", "C:/my_path_to_kickstarts/Kickstart1.3.rom"
 
 
-# How can I set the main source (entry point)
+# How can I set the main source (entry point)?
 Add the parameter __entrypoint__ to the vlink configuration:
 ```json
 "vlink": {
@@ -199,3 +189,7 @@ Add the parameter __entrypoint__ to the vlink configuration:
 ...
 },
 ```
+
+# How can I install a pre-release VISX?
+
+![Variables display](images/installvsix.gif)

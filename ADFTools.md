@@ -1,26 +1,33 @@
-_new in version 0.11.0_
 ## Create an ADF disk file 
-This option will create and bootable ADF file from a directory where your produced binaries are stored.
+The task **amigaassembly: create ADF** is used to create a bootable ADF file from a directory where your produced binaries are stored.
+To learn more on tasks in Visual Studio Code please read the documentation https://code.visualstudio.com/Docs/editor/tasks.
 
-![Create ADF file command](images/ADFDisk.gif)
+![Create ADF file task](images/ADFTask.gif)
 
-## Settings
+## Task definitions
+
+File : .vscode/tasks.json
 
 ```json
 {
-	"settings": {
-		"amiga-assembly.adfgenerator": {
-			"ADFToolsParentDir": "bin",
-			"sourceRootDir": "uae/dh0",
-			"outputADFFile": "./build/disk.adf",
-			"includes": "**/*",
-			"excludes": "**/.*",
-			"adfCreateOptions": [
-				"--label=MYDISK"
-			],
-			"bootBlockSourceFile": "bblock.s"
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"type": "amigaassembly",
+			"adfgenerator": {
+				"ADFToolsParentDir": "${config:amiga-assembly.binDir}",
+				"sourceRootDir": "uae/dh0",
+				"outputADFFile": "./build/disk.adf",
+				"includes": "**/*",
+				"excludes": "**/.*",
+				"adfCreateOptions": [
+					"--label=MYDISK"
+				]
+			},
+			"problemMatcher": [],
+			"label": "amigaassembly: create ADF"
 		}
-	}
+	]
 }
 ```
 
@@ -31,29 +38,32 @@ This option will create and bootable ADF file from a directory where your produc
 |outputADFFile| Name and path to the output ADF file|
 |includes| Filter for the filenames to include in the copy|
 |excludes| Filter for the filenames to exclude from the copy|
-|adfCreateOptions| _new in version 0.15.0_<br>Options for the adf creation<br><p>-f, --file-system=INT file-system for the disk<br>0 - OFS (default)<br>1 - FFS<br>2 - I-OFS<br>3 - I-FFS<br>4 - DC-OFS<br>5 - DC-FFS</p><br>-H  --hd format with high density<br>-l, --label=NAME use NAME as disk label |
-|bootBlockSourceFile| _new in version 0.19.0_ Will build this assembly source file and add it as a boot block|
+|adfCreateOptions| <br>Options for the adf creation<br><p>-f, --file-system=INT file-system for the disk<br>0 - OFS (default)<br>1 - FFS<br>2 - I-OFS<br>3 - I-FFS<br>4 - DC-OFS<br>5 - DC-FFS</p><br>-H  --hd format with high density<br>-l, --label=NAME use NAME as disk label |
+|bootBlockSourceFile|  Will build this assembly source file and add it as a boot block|
 
-## Setting to create an empty ADF file with a boot block
-
-_new in version 0.19.0_
-
+## Task definition to create an empty ADF file with a boot block
 ```json
 {
-	"settings": {
-		"amiga-assembly.adfgenerator": {
-			"ADFToolsParentDir": "bin",
-			"outputADFFile": "./build/disk.adf",
-			"adfCreateOptions": [
-				"--label=MYDISK"
-			],
-			"bootBlockSourceFile": "bblock.s"
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"type": "amigaassembly",
+			"adfgenerator": {
+				"ADFToolsParentDir": "bin",
+				"outputADFFile": "./build/disk.adf",
+				"adfCreateOptions": [
+					"--label=MYDISK"
+				],
+				"bootBlockSourceFile": "bblock.s"
+			},
+			"problemMatcher": [],
+			"label": "amigaassembly: create ADF"
 		}
-	}
+	]
 }
 ```
 
-Example of boot code :
+### Example of boot code
 
 ```assembly
 ; Boot definition
@@ -82,10 +92,7 @@ dos:
   dc.b      "dos.library"
 ```
 
-### To generate the ADF file with the boot block
-- Type *F1* key
-- Select 'Amiga Assembly: Create ADF file'
-
+### Generated files
 You will find in the `build` dir :
 - **bblock.o**: the bootblock code binary file
 - **bblock.dd**: the bootblock complete 1kb binary file

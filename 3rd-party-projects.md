@@ -35,15 +35,27 @@
 - instambul: https://gotwarlost.github.io/istanbul/
 - ts-mockito: https://github.com/NagRock/ts-mockito
 - gulp: https://gulpjs.com/
+- coveralls: https://coveralls.io/
+- decache: https://github.com/dwyl/decache
+- del: https://github.com/sindresorhus/del
+- eslint: https://github.com/eslint/eslint
+- glob: https://github.com/isaacs/node-glob
+- temp: https://github.com/bruce/node-temp
+- mocha-junit-reporter: https://github.com/michaelleeallen/mocha-junit-reporter
+- mocha-multi-reporters: https://github.com/stanleyhlng/mocha-multi-reporters
+- nyc: https://github.com/istanbuljs/nyc
+- tty: https://github.com/npm/security-holder
+- node-await-notify: https://github.com/davidaq/node-await-notify
+- axios: https://github.com/axios/axios
+- ts-simple-mutex: https://github.com/dlukanin/ts-simple-mutex
+- winston: https://github.com/winstonjs/winston
+- winston-transport: https://github.com/winstonjs/winston-transport
 
 and many others, see the [package.json](https://github.com/prb28/vscode-amiga-assembly/blob/master/package.json) file.
 
 ## Build and coverage
-- Travis: https://travis-ci.org/
-- appveyor: https://ci.appveyor.com/
 - coveralls: https://coveralls.io/
 - SonarCloud: https://sonarcloud.io
-- Azure pipelines : https://azure.microsoft.com/fr-fr/services/devops/pipelines/
 
 ## Screen capture
 - licecap: https://www.cockos.com/licecap/

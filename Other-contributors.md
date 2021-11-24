@@ -17,4 +17,6 @@
 
 [Éric Bissonnette](https://github.com/bissonex) Helped to fix the documentation
 
+[Dan Salvato](https://github.com/dansalvato) Fix for color picker
+
 All the people who gave some feedback / bug reports and feature requests please see the [issues](https://github.com/prb28/vscode-amiga-assembly/issues) in github.

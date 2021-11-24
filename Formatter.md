@@ -1,4 +1,4 @@
-_new in version 0.4.0_
+
 ## Format a document
 The assembly language will be formatted with the standard shortcuts :
 - On Windows Shift + Alt + F
@@ -32,7 +32,7 @@ The assembly language will be formatted with the standard shortcuts :
 |`mylabel`|**amiga-assembly.format.labelToInstructionDistance**|`move.l`|**amiga-assembly.format.instructionToDataDistance**|`d0,a0`|**amiga-assembly.format.dataToCommentsDistance**|`; mycomment`|
 
 ## Set a preferred comment and/or instruction position while formatting a source
-_new in version 0.12.0_
+
 - In the workspace or folder settings
 
 ```json

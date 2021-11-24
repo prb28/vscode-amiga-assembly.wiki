@@ -1,10 +1,7 @@
-_new in version 0.7.0_
+
 ## Prerequisites
 The [Capstone](https://github.com/aquynh/capstone) **cstool** executable must have been compiled to your os with the m68k enabled.
-
-## Configure capstone path
-
-![Configure capstone](images/configureCapstone.gif)
+This binary is downloaded by the extension.
 
 ## Disassemble an Amiga binary file
 
@@ -15,7 +12,7 @@ The [Capstone](https://github.com/aquynh/capstone) **cstool** executable must ha
 During the debugging it is possible de disassemble a memory block see the [debugging](Debugging-emulator) page.
 
 ## Disassemble the copper list during debugging
-_new in version 0.10.0_
+
 
 ![Disassemble a copper list](images/copperdisassembly.gif)
 

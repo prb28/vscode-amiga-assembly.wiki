@@ -1,18 +1,25 @@
-_new in version 0.7.0_
-## Prerequisites
-- Build FS-UAE **version with remote debug** or at least get the [binary file](External-tools).
-- Or Build WinUAE **version with remote debug** or at least get the [binary file](External-tools).
 
-## Prepare the workspace
-Follow [this wiki page](Prepare-emulator)
+## Prerequisites
+To debug the extension needs a custom build of WinUAE or FS-UAE emulator. They are downloaded in background by the extension but if you want to build it yourself here are the projects :
+- [FS-UAE](https://github.com/prb28/WinUAE).
+- [WinUAE](https://github.com/prb28/fs-uae).
+
+## Prepare the workspace and build the program
+Follow [this wiki page](Prepare-workspace) and the [build wiki page](Building)
 
 ## Create a debug configuration and debug !
 ![Launch Debug](images/debug.gif)
 
 ## Copper debugging
-_new in version 0.14.0_
 
 You may debug the copper list like a normal assembly program and add breakpoints. Some fs-uae internals make the stepping jump over some lines, and the breakpoints may be hit after the selected line.
+
+## Change the type of variables display
+
+You may change the format used to display of the variables.
+
+![Variables display](images/variablesdisplay.gif)
+
 
 ## Debugger commands
 - '$' is used for the address of a symbol
@@ -61,6 +68,14 @@ It will display the updates in real time
 
 ![Debug screenshot](images/debug_screenshot.png)
 
+Symbols addresses will be dumped in the hover or can be added to the watch view. Adding an address register to the watch view will dump the contents.
+![Debug screenshot](images/addwatch.gif)
+
+These dumps can be customized in the settings
+|setting|description|
+| ---|--- |
+|Display › Memory Format: Hover| Default format 'm ${symbol},24,2,4' for a memory dump in hover ('symbol' is replaced)|
+|Display › Memory Format: Watch| Default format 'm ${symbol},104,2,4' for a memory dump in watch ('symbol' is replaced)|
 
 ### Set Memory
 
@@ -85,46 +100,49 @@ The debugger communicates with the emulator with tcp/ip socket.
         {
             "type": "fs-uae",
             "request": "launch",
-            "name": "LINUX Debug",
+            "name": "FS-UAE Debug",
             "stopOnEntry": true,
             "serverName": "localhost",
             "serverPort": 6860,
             "trace": false,
             "startEmulator": true,
-            "emulator": "${workspaceFolder}/bin/fs-uae",
+            "buildWorkspace": true,
+            "windows": {
+                "emulator": "${config:amiga-assembly.binDir}/fs-uae.exe",
+            },
+            "osx": {
+                "emulator": "${config:amiga-assembly.binDir}/fs-uae",
+            },
+            "linux": {
+                "emulator": "${config:amiga-assembly.binDir}/fs-uae",
+            },
+            "emulatorWorkingDir": "${config:amiga-assembly.binDir}",
             "program": "${workspaceFolder}/uae/dh0/gencop",
             "options": [
-                "--chip_memory=1024",
+                "--chip_memory=2048",
                 "--hard_drive_0=${workspaceFolder}/uae/dh0",
                 "--joystick_port_1=none",
                 "--amiga_model=A1200",
-                "--slow_memory=1792",
                 "--remote_debugger=200",
                 "--use_remote_debugger=true",
                 "--automatic_input_grab=0"
             ],
-            "sourceFileMap": {
-                "Path/in/the/binary": "path/in/the/filesystem"
-            },
-            "rootSourceFileMap": [
-                "my/other/source/path"
-            ],
-            "emulatorWorkingDir": ".",
             "preLaunchTask": "amigaassembly: build"
         },
         {
             "type": "winuae",
             "request": "launch",
             "name": "WinUAE Debug",
-            "stopOnEntry": false,
+            "buildWorkspace": true,
+            "stopOnEntry": true,
             "serverName": "localhost",
             "serverPort": 2345,
             "startEmulator": true,
             "trace": false,
             "exceptionMask": 8188,
             "emulatorStartDelay": 1500,
-            "emulator": "${workspaceFolder}/bin/winuae.exe",
-            "emulatorWorkingDir": "${workspaceFolder}/bin",
+            "emulator": "${config:amiga-assembly.binDir}/winuae.exe",
+            "emulatorWorkingDir": "${config:amiga-assembly.binDir}",
             "program": "${workspaceFolder}/uae/dh0/gencop",
             "options": [
                 "-s",
@@ -137,71 +155,6 @@ The debugger communicates with the emulator with tcp/ip socket.
                 "debugging_features=gdbserver"
             ],
             "preLaunchTask": "amigaassembly: build"
-        }
-    ]
-}
-```
-
-#### Before version 0.21
-```json
-{
-    "version": "0.2.0",
-    "configurations": [
-        {
-            "type": "fs-uae",
-            "request": "launch",
-            "name": "LINUX Debug",
-            "stopOnEntry": true,
-            "serverName": "localhost",
-            "serverPort": 6860,
-            "trace": false,
-            "startEmulator": true,
-            "buildWorkspace": true,
-            "emulator": "${workspaceFolder}/bin/fs-uae",
-            "program": "${workspaceFolder}/uae/dh0/gencop",
-            "options": [
-                "--chip_memory=1024",
-                "--hard_drive_0=${workspaceFolder}/uae/dh0",
-                "--joystick_port_1=none",
-                "--amiga_model=A1200",
-                "--slow_memory=1792",
-                "--remote_debugger=200",
-                "--use_remote_debugger=true",
-                "--automatic_input_grab=0"
-            ],
-            "sourceFileMap": {
-                "Path/in/the/binary": "path/in/the/filesystem"
-            },
-            "rootSourceFileMap": [
-                "my/other/source/path"
-            ],
-            "emulatorWorkingDir": "."
-        },
-        {
-            "type": "winuae",
-            "request": "launch",
-            "name": "WinUAE Debug",
-            "buildWorkspace": true,
-            "stopOnEntry": false,
-            "serverName": "localhost",
-            "serverPort": 2345,
-            "startEmulator": true,
-            "trace": false,
-            "exceptionMask": 8188,
-            "emulatorStartDelay": 1500,
-            "emulator": "${workspaceFolder}/bin/winuae.exe",
-            "emulatorWorkingDir": "${workspaceFolder}/bin",
-            "program": "${workspaceFolder}/uae/dh0/gencop",
-            "options": [
-                "-s",
-                "quickstart=a500,1",
-                "-s",
-                "filesystem=rw,dh0:${workspaceFolder}\\uae\\dh0",
-                "-s",
-                "debugging_trigger=SYS:gencop",
-                "-s",
-                "debugging_features=gdbserver"
-            ]
         }
     ]
 }
@@ -222,11 +175,11 @@ The debugger communicates with the emulator with tcp/ip socket.
 |emulator| File (with path) to the emulator binary|
 |program| Program file to launch|
 |sourceFileMap| Sources paths replacements (useful if the build was done in a another directory)|
-|rootSourceFileMap| _new in version 0.17.0_ Additional paths for sources|
+|rootSourceFileMap|  Additional paths for sources|
 |options| Options to send to the emulator (see fs-uae options)|
-|exceptionMask| _new in version 0.21_ Binary mask to trigger exceptions catch during debug (see table below)|
-|emulatorStartDelay| _new in version 0.21_ Delay before starting the emulator|
-|preLaunchTask| _new in version 0.22_ (replacement of buildWorkspace) : Set to "amigaassembly: build" to build the workspace before launch|
+|exceptionMask|  Binary mask to trigger exceptions catch during debug (see table below)|
+|emulatorStartDelay|  Delay before starting the emulator|
+|preLaunchTask|  (replacement of buildWorkspace) : Set to "amigaassembly: build" to build the workspace before launch|
 
 
 ### Traps (68000 Exception Vector Numbers - [source](https://wiki.amigaos.net/wiki/Exec_Tasks#Task_Exceptions))
@@ -247,7 +200,7 @@ The debugger communicates with the emulator with tcp/ip socket.
 
 ## WinUAE configuration details
 
-WinUAE runtime configuration is the concatenation of two things : the `bin\default.uae` file and the `vscode\launch.json` options.
+WinUAE runtime configuration is the concatenation of two things : the `${config:amiga-assembly.binDir}/default.uae` file and the `.vscode/launch.json` options.
 - Example of default.uae :
 ```ini
 use_gui=no

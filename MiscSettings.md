@@ -1,5 +1,5 @@
 ## Change the numerical popup content
-_new in version 0.18.0_
+
 When the mouse is over a number or a variable a numerical value popup appears.
 
 ![Numerical popup](images/numpopup.gif)

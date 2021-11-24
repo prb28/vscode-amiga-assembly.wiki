@@ -1,4 +1,4 @@
-_new in version 0.15.0_
+
 ## Generating data from an expression
 
 The Amiga Assembly extension can help you to generate data from a mathematical expression.
