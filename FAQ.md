@@ -190,6 +190,9 @@ Add the parameter __entrypoint__ to the vlink configuration:
 },
 ```
 
+# How can I use the extension without The syntax checking of vasm
+
+Set the setting ***amiga-assembly.checkErrorOnSave*** To *false*.
 # How can I install a pre-release VISX?
 
 ![Variables display](images/installvsix.gif)
