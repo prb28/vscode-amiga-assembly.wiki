@@ -76,7 +76,6 @@ The program must in set in the Startup-Sequence file if you want it to start wit
 |name| Name of the configuration|
 |trace| If true logs will be added to the output console|
 |emulatorWorkingDir| Working dir for the emulator run|
-|buildWorkspace| If true the workspace will be built before the run  __deleted in version 0.22.0__|
 |emulator| File (with path) to the emulator binary|
-|options| Options to send to the emulator (see fs-uae options)|
-|preLaunchTask|  (replacement of buildWorkspace) : Set to "amigaassembly: build" to build the workspace before launch|
+|options| Options to send to the emulator (see fs-uae ou winuae options)|
+|preLaunchTask| Set to "amigaassembly: build" to build the workspace before launch|

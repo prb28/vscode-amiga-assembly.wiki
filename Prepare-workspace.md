@@ -1,4 +1,4 @@
-## Prepare the workspace
+## The workspace
 ### Create a fs-uae / winuae _virtual disk drive_.
 This is only a directory that will host your program file and the startup script for the Amiga.
 It can be created by the build process by setting to *true* the options **createStartupSequence** and **createExeFileParentDir**.

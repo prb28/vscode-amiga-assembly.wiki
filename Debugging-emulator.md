@@ -14,6 +14,8 @@ Follow [this wiki page](Prepare-workspace) and the [build wiki page](Building)
 
 You may debug the copper list like a normal assembly program and add breakpoints. Some fs-uae internals make the stepping jump over some lines, and the breakpoints may be hit after the selected line.
 
+![Debugging copper](images/debugcopper.gif)
+
 ## Change the type of variables display
 
 You may change the format used to display of the variables.
@@ -86,13 +88,12 @@ These dumps can be customized in the settings
     example: `M ${mycopperlabel}=0ff534`
 
 
-## Settings
+## Launch configurations
 
 The debugger communicates with the emulator with tcp/ip socket.
 
-### Example for FS-UAE run
+### Example for FS-UAE
 
-#### From version 0.22
 ```json
 {
     "version": "0.2.0",
@@ -128,7 +129,17 @@ The debugger communicates with the emulator with tcp/ip socket.
                 "--automatic_input_grab=0"
             ],
             "preLaunchTask": "amigaassembly: build"
-        },
+        }
+    ]
+}
+```
+
+### Example for WinUAE
+
+```json
+{
+    "version": "0.2.0",
+    "configurations": [
         {
             "type": "winuae",
             "request": "launch",
@@ -159,6 +170,7 @@ The debugger communicates with the emulator with tcp/ip socket.
     ]
 }
 ```
+### Parameters
 
 |option|description|
 | ---|--- |
@@ -171,7 +183,6 @@ The debugger communicates with the emulator with tcp/ip socket.
 |trace| If true logs will be added to the output console (communication protocol)|
 |startEmulator| If true the emulator is started (false is use to debug the fs-uae emulator) |
 |emulatorWorkingDir| Working dir for the emulator run|
-|buildWorkspace| If true the workspace will be built before the run  __deleted in version 0.22.0__|
 |emulator| File (with path) to the emulator binary|
 |program| Program file to launch|
 |sourceFileMap| Sources paths replacements (useful if the build was done in a another directory)|

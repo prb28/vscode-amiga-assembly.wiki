@@ -1,8 +1,8 @@
 The extension can be used without external binaries. But some features are only supported if there are the associated binary files.
 
-## Busy man solution
-There are some binaries that I've built for test: [binaries](Prebuilt-binaries).
+In the background the [prebuilt binaries](Prebuilt-binaries) are downloaded
 
+But to have the latest one you can build it yourself.
 ## Building
 - [VASM](http://sun.hasenbraten.de/vasm/index.php?view=main): m68k compiler
 - [VLINK](http://sun.hasenbraten.de/vlink/index.php?view=main): m68k linker

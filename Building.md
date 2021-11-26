@@ -5,8 +5,8 @@ The build process is done in a task (to learn more about tasks : https://code.vi
 ![Create A build task](images/BuildTask.gif)
 
 ## Prepare the workspace
-You may prepare the workspace as described in [this wiki page](Prepare-workspace), or let the **createStartupSequence** and **createExeFileParentDir** to true and the workspaces files needed will be created.
-Another way is to create an example workspace and use it as a base.
+You may prepare the workspace as described in [this wiki page](Prepare-workspace), or let the ***createStartupSequence*** and ***createExeFileParentDir*** parameters to *true* and the workspaces files needed will be created.
+Another way is to create an [example workspace](Getting-started) and use it as a bootstrap.
 # Configuration of the build task
 
 File : .vscode/tasks.json
@@ -79,9 +79,9 @@ There is a output window to see the raw output from the compiler and linker.
 | ---|--- |
 |enabled| Enables the link with VLINK|
 |file| VLINK executable file with path|
-|includes| files to include in the link if not set, only the opened file in the editor will be built|
+|includes| files to include in the link. **If not set, only the opened file in the editor will be built**|
 |excludes| files to exclude from the link|
-|entrypoint| ) first '.o' file to send to the liker: entry point of the program. The filename is searched in the vlink path and compared without extension: you may type "mysource.s" or "mysource.o"|
+|entrypoint| The first '.o' file to send to the liker: entry point of the program. The filename is searched in the vlink path and compared without extension: you may type "mysource.s" or "mysource.o"|
 |createStartupSequence| If true, if the startup sequence file does not exists it will be created with the executable file name.|
 |createExeFileParentDir| If true, if the parent dir of the executable file does not exits it will be created.| 
 |exefilename| Output executable file linked **relative** to the build dir|

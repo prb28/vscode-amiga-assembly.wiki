@@ -1,6 +1,6 @@
 ## Something is wrong after a version update
 
-Please look at the [breaking changes](BreakingChanges) page. 
+Please look at the [breaking changes](Breaking-Changes) page. 
 
 ## Disable FS-UAE mouse capture
 To disable the mouse capture by FS-UAE add the launch option (_.vscode/launch.json_):
