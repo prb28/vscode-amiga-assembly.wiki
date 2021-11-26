@@ -98,3 +98,11 @@ There is a output window to see the raw output from the compiler and linker.
 If it is a relative path it will be considered from the first folder in workspace.
 
 For further documentation: [vscode tasks](https://code.visualstudio.com/Docs/editor/tasks).
+
+# The build does not work anymore "spawn xxxx//vasmm68k_mot ENOENT"
+
+The binDir setting is corrupted.
+
+Please restore the default setting and reload the binaries.
+
+![rescue the the bindir](images/recuebindir.gif)

@@ -196,3 +196,11 @@ Set the setting ***amiga-assembly.checkErrorOnSave*** To *false*.
 # How can I install a pre-release VISX?
 
 ![Variables display](images/installvsix.gif)
+
+# The build does not work anymore "spawn xxxx//vasmm68k_mot ENOENT"
+
+The binDir setting is corrupted.
+
+Please restore the default setting and reload the binaries.
+
+![rescue the the bindir](images/recuebindir.gif)
