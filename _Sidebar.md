@@ -1,6 +1,7 @@
 ## [Home](Home)
 ### First Steps
 - [Getting started](Getting-started)
+- [Tutorials](Tutorials)
 - [External tools](External-tools)
 - [Building](Building)
 - [Workspace](Prepare-workspace)
