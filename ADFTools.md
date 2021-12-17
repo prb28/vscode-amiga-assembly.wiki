@@ -49,15 +49,18 @@ File : .vscode/tasks.json
 		{
 			"type": "amigaassembly",
 			"adfgenerator": {
-				"ADFToolsParentDir": "bin",
+				"ADFToolsParentDir": "${config:amiga-assembly.binDir}",
+				"sourceRootDir": "uae/dh0",
 				"outputADFFile": "./build/disk.adf",
+				"includes": "**/*",
+				"excludes": "**/.*",
 				"adfCreateOptions": [
 					"--label=MYDISK"
 				],
 				"bootBlockSourceFile": "bblock.s"
 			},
 			"problemMatcher": [],
-			"label": "amigaassembly: create ADF"
+			"label": "bootable ADF"
 		}
 	]
 }
@@ -98,6 +101,9 @@ You will find in the `build` dir :
 - **bblock.dd**: the bootblock complete 1kb binary file
 - **disk.adf**: the generated adf file
 
+The bootblock is built with the vasm options :
+- "-m68000"
+- "-Fbin"
 
 ### Boot block structure
 
@@ -123,3 +129,28 @@ The DiskType flag informs of the disk format :
 - FFS = Fast File System (AmigaDOS 2.04)
 - INTL = International characters Mode (see section 5.4).
 - DIRC = stands for Directory Cache Mode. This mode speeds up directory listing, but uses more disk space (see section 4.7). 
+
+## Chaining the build
+
+You can chain the run < ADF creation < build process. 
+
+In the .vscode/launch.json configuration add :
+```json
+	{
+		"type": "winuae",
+		...
+		"preLaunchTask": "amigaassembly: create ADF"
+	}
+```
+
+In .vscode/tasks.json :
+```json
+	{
+		"type": "amigaassembly",
+		...
+		"label": "amigaassembly: create ADF",
+		"dependsOn": [
+			"amigaassembly: build"
+		]
+	}
+```
