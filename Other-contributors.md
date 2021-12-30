@@ -19,4 +19,6 @@
 
 [Dan Salvato](https://github.com/dansalvato) Fix for color picker
 
+[Graham Bates](https://github.com/grahambates) Bug fix and new feature for label completion
+
 All the people who gave some feedback / bug reports and feature requests please see the [issues](https://github.com/prb28/vscode-amiga-assembly/issues) in github.
