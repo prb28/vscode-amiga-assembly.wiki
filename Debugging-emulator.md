@@ -22,6 +22,12 @@ You may change the format used to display of the variables.
 
 ![Variables display](images/variablesdisplay.gif)
 
+## Add a memory watch breakpoint on WinUAE
+
+You may add a breakpoint on memory read, write or read/write access.
+The address used is the symbol location or the address pointed by a register. An input field will help you to set the size of the memory location watched.
+
+![Watch breakpoint](images/watchbreakpoint.gif)
 
 ## Debugger commands
 - '$' is used for the address of a symbol
