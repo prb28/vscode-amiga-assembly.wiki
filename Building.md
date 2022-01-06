@@ -99,6 +99,11 @@ If it is a relative path it will be considered from the first folder in workspac
 
 For further documentation: [vscode tasks](https://code.visualstudio.com/Docs/editor/tasks).
 
+# Changing the build options for syntax checking
+
+The syntax checking on save is done by calling a task. To change it's parameters you have to declare and configure it in the *tasks.json* file. 
+![changing vscode options for syntax checking](images/syntaxcheckvasmconf.gif)
+
 # The build does not work anymore "spawn xxxx//vasmm68k_mot ENOENT"
 
 The binDir setting is corrupted.
