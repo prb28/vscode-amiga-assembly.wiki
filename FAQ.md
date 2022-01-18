@@ -168,6 +168,8 @@ Credits: [asimilion](https://github.com/asimilon) and [gljubojevic](https://gith
 
 ## The emulator starts but it does not boot
 
+WinUAE uses relative paths, sometimes they are bigger than the 260 default max path size.
+ 
 Try to activate the long paths in windows :
 [https://docs.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation?tabs=powershell](https://docs.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation?tabs=powershell)
 
