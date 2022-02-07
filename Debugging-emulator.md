@@ -29,6 +29,11 @@ The address used is the symbol location or the address pointed by a register. An
 
 ![Watch breakpoint](images/watchbreakpoint.gif)
 
+## Memory edition
+Memory can be edited from the addresses in the variables.
+![Edit Memory](images/memoryedit.gif)
+
+
 ## Debugger commands
 - '$' is used for the address of a symbol
 - '#' is used for the address pointed by a symbol
