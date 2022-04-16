@@ -64,7 +64,7 @@ The first section of the executable must be a code section. Please verify that t
 ## The output binary is not updated when I *run* or *debug* my program
 Please verify in the launch configuration that you have this options set:
 ```json
-    "buildWorkspace": true
+    "preLaunchTask": "amigaassembly: build"
 ```
 
 ## When starting, the FS-UAE runs "twice" before returning to the ide

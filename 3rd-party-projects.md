@@ -7,7 +7,7 @@
 - [ADFTools](https://github.com/bos4711/adftools) tools to create and modify the ADF disk files from Rikard Bosnjakovic.
 - [ADFLib](https://github.com/lclevy/ADFlib) Library from Laurent Clévy used by the ADFTools.
 - [ilbm.js](https://github.com/wiesmann/ilbm.js) Library from Matthias Wiesmann.
-
+- [vscode-file-downloader](https://github.com/microsoft/vscode-file-downloader) Extension to download files -> sources integrated in the project
 ## Forums
 - English Amiga Board: http://eab.abime.net/index.php
 
