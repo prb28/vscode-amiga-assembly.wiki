@@ -29,6 +29,30 @@ The address used is the symbol location or the address pointed by a register. An
 
 ![Watch breakpoint](images/watchbreakpoint.gif)
 
+## Add a conditional breakpoint
+
+Right click on the line where you want to set the breakpoint and select 'Add conditional breakpoint...'. You can also create log points from this menu.
+
+![conditional breakpoint 1](images/condbp1.png)
+
+Enter an expression to be evaluated to determine whether the breakpoint should apply. This can include register names, symbols and standard operators. Numbers can be decimal (default), hex ($ or 0x), binary (% or 0b) or octal (@ or 0o).
+
+![conditional breakpoint 2](images/condbp2.png)
+
+Execution will stop when the condition is met.
+
+![conditional breakpoint 3](images/condbp3.png)
+
+## Add a logpoint
+
+Logpoints are like breakpoints, but they output text instead of stopping the program, a bit like doing print debugging using console.log etc. The text can include expressions:
+
+![Logpoint 1](images/logpoint1.png)
+
+You can see the output in the debug console:
+
+![Logpoint 2](images/logpoint2.png)
+
 ## Memory edition
 Memory can be edited from the addresses in the variables.
 ![Edit Memory](images/memoryedit.gif)

@@ -24,6 +24,13 @@
 - glob: https://github.com/isaacs/node-glob#readme
 - await-notify: https://github.com/davidaq/node-await-notify
 - ts-simple-mutex: https://github.com/dlukanin/ts-simple-mutex
+- uae-dab: https://github.com/grahambates/uae-dap
+- axios: https://github.com/axios/axios
+- extract-zip: https://github.com/maxogden/extract-zip
+- rimraf: https://github.com/isaacs/rimraf
+- uuid: https://github.com/uuidjs/uuid
+- winston: https://github.com/winstonjs/winston
+- winston-transport: https://github.com/winstonjs/winston-transport
 
 ## Dependencies for tests
 - TypeScript: https://www.typescriptlang.org/
@@ -50,7 +57,7 @@
 - ts-simple-mutex: https://github.com/dlukanin/ts-simple-mutex
 - winston: https://github.com/winstonjs/winston
 - winston-transport: https://github.com/winstonjs/winston-transport
-
+- copy-webpack-plugin: https://github.com/webpack-contrib/copy-webpack-plugin
 and many others, see the [package.json](https://github.com/prb28/vscode-amiga-assembly/blob/master/package.json) file.
 
 ## Build and coverage
