@@ -267,3 +267,22 @@ input.1.keyboard.0.button.201.PREV=SPC_WARP.0
 ```
 
 All these options can be mixed and a better comprehension of [WinUAE](https://www.winuae.net/) can be useful.
+
+## Other debug features
+### Custom registers in variables
+
+We now list the values of the Amiga hardware registers in the variables panel. It splits them into fields to describe each bit-range and group related registers where appropriate.
+
+![Custom registers screenshot](images/customregvar.png)
+
+### Additional formats visualization for variables, including signed and size variants
+
+This gives you additional views of formatted variable values.
+
+![Additional formats visualization screenshot](images/varformat.png)
+
+### Label offset annotations for address registers
+
+This displays the offset from a label in your source code alongside address registers where possible.
+
+![Label offset annotations screenshot](images/labeloffsetannot.png)
