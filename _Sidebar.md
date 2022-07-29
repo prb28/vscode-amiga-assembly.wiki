@@ -18,6 +18,7 @@
 - [List used registers](Used-Registers)
 - [Data Generator](Data-Generator)
 - [IFF/ILBM Viewer](IFFViewer)
+- [BLTCON Helper](BLTCON-Helper)
 - [Misc editor settings](Misc-Settings)
 ### Helpers
 - [FAQ](FAQ)
