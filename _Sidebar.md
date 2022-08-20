@@ -29,4 +29,4 @@
 - [Showcase](Showcase)
 - [3rd party projects](3rd-party-projects)
 - [Other contributors](Other-contributors)
-- [Extension development notepad](Building-Debugging-Extension.md)
+- [Extension development notepad](Building-Debugging-Extension)
