@@ -1,13 +1,13 @@
 ## Open source projects
 - MathCalc from [Pavel Ivashkov](https://github.com/paiv): a parser for basic mathematical expressions From here: https://paiv.github.io/blog/2016/03/23/js-calc.html
 - [VASM](http://sun.hasenbraten.de/vasm/index.php?view=main), [VLINK](http://sun.hasenbraten.de/vlink/index.php?view=main) and [VBCC](http://sun.hasenbraten.de/vbcc/index.php?view=main) from Volker Barthelmann and Frank Wille : compilation and linking for amiga m68k
-- [FS-UAE](https://fs-uae.net/) from Frode Solheim (and other contributors) - [sources](https://github.com/FrodeSolheim/fs-uae) - [Daniel Collin version with gdb remote protocol](https://github.com/emoon/fs-uae)
+- [FS-UAE](https://fs-uae.net/) from Frode Solheim (and other contributors) - [sources](https://github.com/FrodeSolheim/fs-uae)
 - [WinUAE](http://www.winuae.net/) from Toni Wilen (and other contributors)  - [sources](https://github.com/tonioni/WinUAE)
 - [Capstone](http://www.capstone-engine.org/) from Nguyen Anh Quynh (and other contributors) - [sources](https://github.com/aquynh/capstone)
 - [ADFTools](https://github.com/bos4711/adftools) tools to create and modify the ADF disk files from Rikard Bosnjakovic.
 - [ADFLib](https://github.com/lclevy/ADFlib) Library from Laurent Clévy used by the ADFTools.
 - [ilbm.js](https://github.com/wiesmann/ilbm.js) Library from Matthias Wiesmann.
-- [vscode-file-downloader](https://github.com/microsoft/vscode-file-downloader) Extension to download files -> sources integrated in the project
+
 ## Forums
 - English Amiga Board: http://eab.abime.net/index.php
 

@@ -1,4 +1,7 @@
 ## These persons contributed to the project
+
+[Graham Bates](https://github.com/grahambates) Bug fix and a lot of new features
+
 [Stephen Moody](https://github.com/SteveMoody73) added some m68k documentation.
 
 [Daniel Collin](https://github.com/emoon) has implemented the GDB remote protocol in FS-UAE [sources](https://github.com/emoon/fs-uae).
@@ -18,7 +21,5 @@
 [Éric Bissonnette](https://github.com/bissonex) Helped to fix the documentation
 
 [Dan Salvato](https://github.com/dansalvato) Fix for color picker
-
-[Graham Bates](https://github.com/grahambates) Bug fix and new features
 
 All the people who gave some feedback / bug reports and feature requests please see the [issues](https://github.com/prb28/vscode-amiga-assembly/issues) in github.

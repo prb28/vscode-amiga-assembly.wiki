@@ -1,8 +1,4 @@
 
-## Prerequisites
-The [Capstone](https://github.com/aquynh/capstone) **cstool** executable must have been compiled to your os with the m68k enabled.
-This binary is downloaded by the extension.
-
 ## Disassemble an Amiga binary file
 
 ![Disassemble a file](images/disassembler.gif)

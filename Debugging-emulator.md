@@ -1,9 +1,3 @@
-
-## Prerequisites
-To debug the extension needs a custom build of WinUAE or FS-UAE emulator. They are downloaded in background by the extension but if you want to build it yourself here are the projects :
-- [FS-UAE](https://github.com/prb28/WinUAE).
-- [WinUAE](https://github.com/prb28/fs-uae).
-
 ## Prepare the workspace and build the program
 Follow [this wiki page](Prepare-workspace) and the [build wiki page](Building)
 
@@ -134,34 +128,16 @@ The debugger communicates with the emulator with tcp/ip socket.
     "version": "0.2.0",
     "configurations": [
         {
-            "type": "fs-uae",
+            "type": "amiga-assembly",
             "request": "launch",
             "name": "FS-UAE Debug",
             "stopOnEntry": true,
-            "serverName": "localhost",
-            "serverPort": 6860,
-            "trace": false,
-            "startEmulator": true,
-            "buildWorkspace": true,
-            "windows": {
-                "emulator": "${config:amiga-assembly.binDir}/fs-uae.exe",
-            },
-            "osx": {
-                "emulator": "${config:amiga-assembly.binDir}/fs-uae",
-            },
-            "linux": {
-                "emulator": "${config:amiga-assembly.binDir}/fs-uae",
-            },
-            "emulatorWorkingDir": "${config:amiga-assembly.binDir}",
+            "trace": true,
             "program": "${workspaceFolder}/uae/dh0/gencop",
-            "options": [
-                "--chip_memory=2048",
+            "remoteProgram": "SYS:gencop",
+            "emulatorType": "fs-uae",
+            "emulatorArgs": [
                 "--hard_drive_0=${workspaceFolder}/uae/dh0",
-                "--joystick_port_1=none",
-                "--amiga_model=A1200",
-                "--remote_debugger=200",
-                "--use_remote_debugger=true",
-                "--automatic_input_grab=0"
             ],
             "preLaunchTask": "amigaassembly: build"
         }
@@ -176,29 +152,20 @@ The debugger communicates with the emulator with tcp/ip socket.
     "version": "0.2.0",
     "configurations": [
         {
-            "type": "winuae",
+            "type": "amiga-assembly",
             "request": "launch",
             "name": "WinUAE Debug",
-            "buildWorkspace": true,
             "stopOnEntry": true,
-            "serverName": "localhost",
-            "serverPort": 2345,
-            "startEmulator": true,
-            "trace": false,
-            "exceptionMask": 8188,
-            "emulatorStartDelay": 1500,
-            "emulator": "${config:amiga-assembly.binDir}/winuae.exe",
-            "emulatorWorkingDir": "${config:amiga-assembly.binDir}",
             "program": "${workspaceFolder}/uae/dh0/gencop",
-            "options": [
+            "remoteProgram": "SYS:gencop",
+            "emulatorType": "winuae",
+            "emulatorArgs": [
                 "-s",
-                "quickstart=a500,1",
+                "quickstart=a1200,1",
+                "-r",
+                "C:/Users/paulr/workspace/amiga/kickstarts/Kickstart3.1.rom",
                 "-s",
-                "filesystem=rw,dh0:${workspaceFolder}\\uae\\dh0",
-                "-s",
-                "debugging_trigger=SYS:gencop",
-                "-s",
-                "debugging_features=gdbserver"
+                "filesystem=rw,dh0:${workspaceFolder}/uae/dh0",
             ],
             "preLaunchTask": "amigaassembly: build"
         }
@@ -209,22 +176,22 @@ The debugger communicates with the emulator with tcp/ip socket.
 
 |option|description|
 | ---|--- |
-|type| 'fs-uae' for the fs-uae emulator|
+|type| type if debug server: 'amiga-assembly'|
 |request| type of debugging method must be 'launch'|
 |name| Name of the configuration|
 |stopOnEntry| If true the program will stop on the first instruction|
 |serverName| Name of the server containing the fs-uae emulator |
 |serverPort| Socket port number opened for debug by the emulator|
 |trace| If true logs will be added to the output console (communication protocol)|
-|startEmulator| If true the emulator is started (false is use to debug the fs-uae emulator) |
-|emulatorWorkingDir| Working dir for the emulator run|
-|emulator| File (with path) to the emulator binary|
-|program| Program file to launch|
+|emulatorType|  Type of the emulator : 'winuae' or 'fs-uae'|
+|program| Local path of target Amiga binary|
+|remoteProgram| Remote path of target Amiga binary|
 |sourceFileMap| Sources paths replacements (useful if the build was done in a another directory)|
 |rootSourceFileMap|  Additional paths for sources|
-|options| Options to send to the emulator (see fs-uae options)|
+|emulatorArgs| Options to send to the emulator (see fs-uae options)|
 |exceptionMask|  Binary mask to trigger exceptions catch during debug (see table below)|
 |emulatorStartDelay|  Delay before starting the emulator|
+|noDebug| Run without debugging |
 |preLaunchTask|  (replacement of buildWorkspace) : Set to "amigaassembly: build" to build the workspace before launch|
 
 

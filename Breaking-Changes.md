@@ -1,71 +1,164 @@
+## 1.7
 
-## 1.0
+The launch configuration has been unified between the new FS-UAE and WinUAE builds.
 
-The build system has been reviewed :
-- 3 commands have been replaced by tasks:
-    - `amigaassembly: build`: to build the workspace
-    - `amigaassembly: build current file`: to build the current file as an executable
-    - `amigaassembly: compile current file`: to compile the current file (creates a .o file)
-    - `amigaassembly: create ADF`: to create an ADF file
-- Builds are triggered in a terminal to show the output
-- There is no more the "Build" button in the bottom of the window
-- The *launch.json* parameter `"buildWorkspace": true,` is replaced by `"preLaunchTask": "amigaassembly: build"`
+### Binaries are embedded
 
-### How to migrate your workspace to version 1.0
+There is no more need for binaries to be downloaded.
 
-#### Configure the build
+You may have to reset the **amiga-assembly.binDir** setting to get rid of error messages.
+
+![Bin dir setting](images/bindir_setting.png)
+
+
+### How to migrate your workspace to version 1.7/1.8
 
 Steps to migrate your workspace:
-- Open your folder as a Folder and not a workspace.
-- Store your parameters contained in the file **.code-workspace** (vscode-amiga-wks-example.code-workspace), you will not need this file after.
-- Remove the workspace file or rename it (vscode-amiga-wks-example.code-workspace -> vscode-amiga-wks-example.json)
+- Open your vscode/launch.json file.
+- Change the launch settings
+- For WinUAE
 
-Example of contents :
+Example of a < 1.6 WinUAE launch configuration :
 
 ```json
-		"amiga-assembly.cstool": "bin/cstool",
-		"amiga-assembly.vasm": {
-			"enabled": true,
-			"file": "bin/vasmm68k_mot",
-			"options": [
-				"-m68000",
-				"-Fhunk",
-				"-linedebug"
-			]
-		},
-		"amiga-assembly.vlink": {
-			"enabled": true,
-			"file": "bin/vlink",
-			"includes": "*.s",
-			"excludes": "",
-			"exefilename": "../uae/dh0/gencop",
-			"options": [
-				"-bamigahunk",
-				"-Bstatic"
-			]
-		},
-		"amiga-assembly.adfgenerator": {
-			"ADFToolsParentDir": "bin",
-			"sourceRootDir": "uae/dh0",
-			"outputADFFile": "./build/disk.adf",
-			"includes": "**/*",
-			"excludes": "**/.*"
-		},
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "winuae",
+            "request": "launch",
+            "name": "WinUAE Debug",
+            "buildWorkspace": true,
+            "stopOnEntry": true,
+            "serverName": "localhost",
+            "serverPort": 2345,
+            "startEmulator": true,
+            "trace": false,
+            "exceptionMask": 8188,
+            "emulatorStartDelay": 1500,
+            "emulator": "${config:amiga-assembly.binDir}/winuae.exe",
+            "emulatorWorkingDir": "${config:amiga-assembly.binDir}",
+            "program": "${workspaceFolder}/uae/dh0/gencop",
+            "options": [
+                "-s",
+                "quickstart=a500,1",
+                "-s",
+                "filesystem=rw,dh0:${workspaceFolder}\\uae\\dh0",
+                "-s",
+                "debugging_trigger=SYS:gencop",
+                "-s",
+                "debugging_features=gdbserver"
+            ],
+            "preLaunchTask": "amigaassembly: build"
+        }
+	]
+}
 ```
 
-- Create a build task
+After migration :
 
-![create build task](images/migrate1_createbuild.gif)
+```json
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "amiga-assembly",
+            "request": "launch",
+            "name": "WinUAE Debug",
+            "stopOnEntry": true,
+            "program": "${workspaceFolder}/uae/dh0/mygame",
+            "remoteProgram": "SYS:mygame",
+            "emulatorType": "winuae",
+            "emulatorArgs": [
+                "-s",
+                "filesystem=rw,dh0:${workspaceFolder}/uae/dh0",
+                "-s",
+                "quickstart=a500,1",
+            ],
+            "preLaunchTask": "amigaassembly: build"
+        }
+	]
+}
+```
 
-- Update this task according to your saved configuration
-#### Configure the launch settings
+Example of a < 1.6 FS-UAE launch configuration :
 
-Steps to configure the launch settings:
+```json
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "fs-uae",
+            "request": "launch",
+            "name": "FS-UAE Debug",
+            "stopOnEntry": true,
+            "serverName": "localhost",
+            "serverPort": 6860,
+            "trace": false,
+            "startEmulator": true,
+            "buildWorkspace": true,
+            "windows": {
+                "emulator": "${config:amiga-assembly.binDir}/fs-uae.exe",
+            },
+            "osx": {
+                "emulator": "${config:amiga-assembly.binDir}/fs-uae",
+            },
+            "linux": {
+                "emulator": "${config:amiga-assembly.binDir}/fs-uae",
+            },
+            "emulatorWorkingDir": "${config:amiga-assembly.binDir}",
+            "program": "${workspaceFolder}/uae/dh0/gencop",
+            "options": [
+                "--chip_memory=1024",
+                "--hard_drive_0=${workspaceFolder}/uae/dh0",
+                "--joystick_port_1=none",
+                "--amiga_model=A1200",
+                "--slow_memory=1792",
+                "--remote_debugger=200",
+                "--use_remote_debugger=true",
+                "--automatic_input_grab=0"
+            ],
+            "preLaunchTask": "amigaassembly: build"
+        }
+	]
+}
+```
+
+After migration :
+
+```json
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "amiga-assembly",
+            "request": "launch",
+            "name": "FS-UAE Debug",
+            "stopOnEntry": true,
+            "trace": true,
+            "program": "${workspaceFolder}/uae/dh0/gencop",
+            "remoteProgram": "SYS:gencop",
+            "emulatorType": "fs-uae",
+            "emulatorArgs": [
+                "--hard_drive_0=${workspaceFolder}/uae/dh0",
+                "--chip_memory=1024",
+                "--joystick_port_1=none",
+                "--amiga_model=A1200",
+                "--slow_memory=1792",
+                "--remote_debugger=200",
+                "--automatic_input_grab=0"
+            ],
+            "preLaunchTask": "amigaassembly: build"
+        }
+	]
+}
+```
+
+
+If you do not a specific configuration you can create a new one:
 - rename the *.vscode/launch.json* file as *.vscode/oldlaunch.json*
 - create a new launch configuration
-
-![Create launch](images/migrate1_createlaunch.gif)
-
+- Rename the executable replacing string from "myprogram" to your executable name.
 - Change the configuration according to the saved *.vscode/oldlaunch.json* file.
 
 
