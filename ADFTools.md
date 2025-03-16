@@ -98,7 +98,7 @@ dos:
 ### Generated files
 You will find in the `build` dir :
 - **bblock.o**: the bootblock code binary file
-- **bblock.dd**: the bootblock complete 1kb binary file
+- **bblock.bb**: the bootblock complete 1kb binary file
 - **disk.adf**: the generated adf file
 
 The bootblock is built with the vasm options :
@@ -113,7 +113,7 @@ From http://lclevy.free.fr/adflib/adf_info.html
 | --- | --- | --- | --- | --- |
 |0/0x00|char|4|DiskType|'D''O''S' + flags|
 |4/0x04|ulong|1|Chksum|special block checksum|
-|8/0x08|ulong|1|Rootblock|Value is 880 for DD and HD <br>(yes, the 880 value is strange for HD)|
+|8/0x08|ulong|1|Rootblock|Value is 880 for BB and HD <br>(yes, the 880 value is strange for HD)|
 |12/0x0c|char|*|Bootblock code|The size for a floppy disk is 1012,<br>for a harddisk it is<br>(DosEnvVec->Bootblocks * BSIZE) - 12|
 
 Disk type flag values (3 least significant bits) :
