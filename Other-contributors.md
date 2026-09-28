@@ -24,4 +24,6 @@
 
 [mojzesh](https://github.com/mojzesh) Fix for macos build output
 
+[Andrew Hutchings](https://github.com/LinuxJedi) Feature: [Copperline](https://github.com/CopperlineHQ/Copperline) emulator added as a debug target
+
 All the people who gave some feedback / bug reports and feature requests please see the [issues](https://github.com/prb28/vscode-amiga-assembly/issues) in github.

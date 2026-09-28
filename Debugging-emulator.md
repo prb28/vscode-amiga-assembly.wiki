@@ -253,3 +253,9 @@ This gives you additional views of formatted variable values.
 This displays the offset from a label in your source code alongside address registers where possible.
 
 ![Label offset annotations screenshot](images/labeloffsetannot.png)
+
+## Debugging with Copperline
+
+Besides FS-UAE and WinUAE, programs can be run and debugged with the [Copperline](https://github.com/CopperlineHQ/Copperline) emulator by setting `emulatorType: "copperline"` in an `amiga-assembly` launch or attach configuration. It needs no Kickstart ROM or prepared hard drive to get started, and supports source breakpoints, stepping, registers, custom-chip state and reverse stepping.
+
+See the [Copperline](Copperline) page for the launch and attach configurations, the available settings and the differences with the UAE-based debuggers.
