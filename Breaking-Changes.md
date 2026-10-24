@@ -1,3 +1,34 @@
+## 1.9
+
+### Syntax coloring scopes are renamed
+
+The TextMate grammar has been rewritten. If you customize the colors with `editor.tokenColorCustomizations` in your settings, replace the old scopes with the new ones:
+
+| Before 1.9 | 1.9 |
+| --- | --- |
+| `keyword.other.opcode.mem.m68k` | `keyword.control.directive.data.m68k` |
+| `keyword.other.opcode.pc.m68k` | `keyword.control.directive.data.pc.m68k` |
+| `keyword.operator.assignment.stack.*.m68k` | `keyword.control.directive.storage.m68k` |
+| `meta.label.global.m68k` | `entity.name.label.m68k` |
+| `variable.other.macro.m68k` | `entity.name.function.macro.m68k` |
+
+New scopes can also be colored, for example the size suffixes (`move.l`, `dc.w`) with `support.type.size.m68k`:
+
+```json
+"editor.tokenColorCustomizations": {
+    "textMateRules": [
+        {
+            "scope": "entity.name.label.m68k",
+            "settings": { "foreground": "#DCDCAA" }
+        },
+        {
+            "scope": "support.type.size.m68k",
+            "settings": { "foreground": "#808080" }
+        }
+    ]
+}
+```
+
 ## 1.7
 
 The launch configuration has been unified between the new FS-UAE and WinUAE builds.
