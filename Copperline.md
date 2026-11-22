@@ -103,10 +103,37 @@ launched session closes the emulator.
 ## Debugger views
 
 Use VS Code's Variables, Watch, Call Stack, Disassembly and memory views.
-Copperline provides registers and custom-chip state through its variable scopes,
-and supports reverse stepping through its adapter. The extension's UAE-specific
-**DISASSEMBLED MEMORY** panel and custom memory-dump expressions are not used
-by Copperline; use the standard Disassembly view and Copperline's expressions.
+Copperline provides registers and custom-chip state through its variable
+scopes (from Copperline 1.3.0, the program's segments too), and supports
+reverse stepping through its adapter.
+
+From extension 1.9.1, the extension's own debugger features work as they do
+with FS-UAE and WinUAE (see [Debugger commands](Debugging-emulator#debugger-commands)):
+
+- The **DISASSEMBLED MEMORY** panel shows the instructions from the PC at
+  each stop.
+- The Debug Console and the Watch view accept the debugger commands `m`
+  (memory dump; `m address,size,d` disassembles instead), `M` (set memory),
+  `d` (disassemble CPU instructions), `c` (disassemble Copper instructions;
+  `c 1` and `c 2` follow the lists COP1LC and COP2LC point to) and `h` (help),
+  and the expressions `@(expr[,size])`, `@s(expr[,size])`, `#{symbol}` and
+  `${symbol}`. A command in the Watch view is updated at every stop.
+- Hovering a label shows the memory there, and a label or an address register
+  added to the Watch view expands to a memory dump. The **Display > Memory
+  Format: Hover** and **Watch** settings set their size and layout.
+- **Amiga Assembly: Disassemble memory** and **Amiga Assembly: Disassemble
+  copper memory** open the disassembly in an editor, and **View as Decimal**,
+  **View as Hex** and **View as Binary** on a variable change how it is shown,
+  in the Watch view too.
+
+The DISASSEMBLED MEMORY panel works with any Copperline release. The other
+features need Copperline 1.3.0 or later; with an older release use the
+Disassembly view and Copperline's own expressions (`[expr]` memory reads,
+`d0.w`). The Debug Console also takes `!method {json}` to send a raw
+Copperline control-protocol request, for example
+`!capture.screenshot {"path": "/tmp/screen.png"}`. See the
+[Copperline DAP reference](https://github.com/CopperlineHQ/Copperline/blob/main/docs/debugger/dap.md#debugger-commands)
+for the details.
 
 ## Testing the integration
 
@@ -132,6 +159,7 @@ Remove-Item Env:COPPERLINE_INTEGRATION, Env:COPPERLINE_CTL, Env:COPPERLINE_BIN  
 ```
 
 The tests assemble a small program with the extension's bundled vasm, start it
-through VS Code, check source breakpoints, stepping, registers, memory and
-disassembly, then check both attach methods and disconnect behaviour. Set
+through VS Code, check source breakpoints, stepping, registers, memory,
+disassembly and the DISASSEMBLED MEMORY panel's request, then check both attach
+methods and disconnect behaviour. Set
 `COPPERLINE_CTL`, `COPPERLINE_BIN` or `VASM` to executable paths if needed.
