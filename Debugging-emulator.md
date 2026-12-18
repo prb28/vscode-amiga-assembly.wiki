@@ -183,7 +183,8 @@ The debugger communicates with the emulator with tcp/ip socket.
 |serverName| Name of the server containing the fs-uae emulator |
 |serverPort| Socket port number opened for debug by the emulator|
 |trace| If true logs will be added to the output console (communication protocol)|
-|emulatorType|  Type of the emulator : 'winuae' or 'fs-uae'|
+|emulatorType|  Type of the emulator : 'winuae', 'fs-uae', 'winuae6' (see [Debugging with WinUAE 6.1](#debugging-with-winuae-61-or-later)) or 'copperline'|
+|emulatorBin|  Path of the emulator executable. Optional for 'winuae' and 'fs-uae' (bundled versions), required for 'winuae6'|
 |program| Local path of target Amiga binary|
 |remoteProgram| Remote path of target Amiga binary|
 |sourceFileMap| Sources paths replacements (useful if the build was done in a another directory)|
@@ -253,6 +254,100 @@ This gives you additional views of formatted variable values.
 This displays the offset from a label in your source code alongside address registers where possible.
 
 ![Label offset annotations screenshot](images/labeloffsetannot.png)
+
+## Debugging with WinUAE 6.1 or later
+
+The official [WinUAE](https://www.winuae.net/), from version 6.1, has its own GDB server and is **multi-platform: it runs on Windows, Linux and macOS**. The extension can debug with it directly, no patched emulator is needed. It is not bundled with the extension: install it first, then set `emulatorType` to `"winuae6"` and `emulatorBin` to the path of WinUAE.
+
+### Example launch.json configuration
+
+```json
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "amiga-assembly",
+            "request": "launch",
+            "name": "WinUAE 6.1 Debug",
+            "stopOnEntry": true,
+            "program": "${workspaceFolder}/uae/dh0/gencop",
+            "remoteProgram": "SYS:gencop",
+            "emulatorType": "winuae6",
+            // Path of WinUAE 6.1 or later: see the table below for your platform
+            "emulatorBin": "C:/Program Files/WinUAE/winuae64.exe",
+            "emulatorArgs": [
+                "-s",
+                "quickstart=a500,1",
+                "-s",
+                "filesystem=rw,dh0:${workspaceFolder}/uae/dh0"
+            ],
+            "preLaunchTask": "amigaassembly: build"
+        }
+    ]
+}
+```
+
+The same configuration is proposed by **Amiga-Assembly: WinUAE 6.1 Debug** in the **Add Configuration...** menu of `launch.json`. `emulatorArgs` takes the usual WinUAE options (`-s option=value`, `-r kickstart.rom`, `-config file.uae`...). Without a Kickstart ROM WinUAE uses its built-in AROS ROM. `use_gui=no` and the GDB server options are added by the extension.
+
+### Default installation paths and `emulatorBin` value
+
+|Platform|Default installation|`emulatorBin` value|
+| ---|--- |--- |
+|Windows|The installer puts WinUAE in `C:\Program Files\WinUAE`|`"C:/Program Files/WinUAE/winuae64.exe"` (`winuae.exe` for the 32-bit version)|
+|macOS|Drag `WinUAE.app` from the `.dmg` to the `Applications` folder: `/Applications/WinUAE.app`|`"/Applications/WinUAE.app"`: the extension finds the executable inside the application bundle (`Contents/MacOS/winuae`)|
+|Linux|An AppImage, which needs no installation: download `WinUAE-<version>-x86_64.AppImage`, make it executable (`chmod +x`) and keep it for example in `~/Applications`|`"${userHome}/Applications/WinUAE-6.1.0-x86_64.AppImage"`|
+
+Notes:
+- In `launch.json`, Windows paths can use forward slashes, or doubled backslashes (`"C:\\Program Files\\WinUAE\\winuae64.exe"`).
+- `~` is not expanded in `launch.json`: use `${userHome}` (or `${env:HOME}`) instead.
+- On Linux, the AppImage needs FUSE (`libfuse2` on most distributions). If you built WinUAE from its sources, set `emulatorBin` to the `winuae` executable you built.
+- To share a configuration between platforms, the platform-specific properties of VS Code can be used:
+
+```json
+"emulatorType": "winuae6",
+"windows": { "emulatorBin": "C:/Program Files/WinUAE/winuae64.exe" },
+"osx": { "emulatorBin": "/Applications/WinUAE.app" },
+"linux": { "emulatorBin": "${userHome}/Applications/WinUAE-6.1.0-x86_64.AppImage" },
+```
+
+### Attaching to a running WinUAE
+
+The debugger can also attach to a WinUAE 6.1 already running, for example started by hand or with your own configuration file. Start WinUAE with its GDB server enabled:
+
+```sh
+winuae64.exe -s use_gui=no -s debugging_features=gdbserver -s gdb_port=2345 -s filesystem=rw,dh0:<path of your workspace>/uae/dh0
+```
+
+`use_gui=no` is needed: otherwise WinUAE opens its settings window and does not mount the `dh0:` directory given on the command line. The example workspace has a task **Start WinUAE 6.1 with GDB server** that builds the program and starts WinUAE this way.
+
+Then use an `attach` configuration, proposed by **Amiga-Assembly: WinUAE 6.1 Attach** in the **Add Configuration...** menu of `launch.json`:
+
+```json
+{
+    "type": "amiga-assembly",
+    "request": "attach",
+    "name": "WinUAE 6.1 Attach",
+    "stopOnEntry": true,
+    "program": "${workspaceFolder}/uae/dh0/gencop",
+    "emulatorType": "winuae6",
+    "serverName": "localhost",
+    "serverPort": 2345
+}
+```
+
+- `serverPort` must be the `gdb_port` of WinUAE. `emulatorBin` is not needed: the extension does not start the emulator.
+- The program is found by its name (the file name of `program`, or `remoteProgram` if set) in the AmigaDOS processes:
+  - if it is already running, the debugger attaches to it. With `stopOnEntry` it stops where the CPU was at the connection, not at the entry point;
+  - otherwise the debugger waits for it to be started in the Amiga (from the shell, the Workbench or the startup-sequence) and stops at its entry point.
+- The program must be the same build as the local `program` file, which gives the symbols and the source lines.
+- Restart is not available, and the debug session ends when WinUAE is closed or the Amiga is reset.
+
+### Differences with the bundled emulators
+
+- The copper thread and the trace frames are not available. The callers in the call stack are guessed from the return addresses found on the stack.
+- The exceptions are described with the instruction, the address and the access that caused them.
+- The `$` prefix in the debug console sends a [monitor command](https://github.com/tonioni/WinUAE/blob/master/README_unix.md#winuae-monitor-commands) to WinUAE, for example `$tasks`.
+- The debug session ends when the Amiga is reset.
 
 ## Debugging with Copperline
 
