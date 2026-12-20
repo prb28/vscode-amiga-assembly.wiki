@@ -135,6 +135,10 @@ Copperline control-protocol request, for example
 [Copperline DAP reference](https://github.com/CopperlineHQ/Copperline/blob/main/docs/debugger/dap.md#debugger-commands)
 for the details.
 
+## Profiling
+
+During a debug session, **Amiga Assembly: Profile a frame** and **Amiga Assembly: Profile several frames...** capture a profile with Copperline, shown by the profile viewer of VS Code. Copperline 1.4.0 or later is recommended: older versions can capture fewer frames than asked. The **Inside the Amiga** view needs the bundled WinUAE or FS-UAE. See the [Profiler](Profiler) page.
+
 ## Testing the integration
 
 The normal extension test suite includes the configuration and adapter-selection

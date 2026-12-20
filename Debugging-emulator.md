@@ -4,6 +4,32 @@ Follow [this wiki page](Prepare-workspace) and the [build wiki page](Building)
 ## Create a debug configuration and debug !
 ![Launch Debug](images/debug.gif)
 
+## Choose the Amiga to emulate
+
+Run the command **Amiga Assembly: Configure the Amiga machine** (F1). It asks for the memory and the system ROM, and writes them in `launch.json`. The same setting works with all the emulators:
+
+```json
+"machine": {
+    "model": "A500",
+    "slowRam": "512K",
+    "kickstart": "C:/my_path_to_kickstarts/Kickstart1.3.rom"
+}
+```
+
+|Name|Description|
+|----|-----------|
+|model|`A500`: 68000 at 7 MHz, original chipset (OCS), 512 KB of chip RAM, PAL. It is the only model for now.|
+|slowRam|`512K` (default): the trapdoor expansion, at `$C00000`. `0`: no expansion.|
+|kickstart|Optional, path of a Kickstart ROM. Without it, the emulators use the free AROS ROM (the official WinUAE can use a Kickstart it already knows).|
+
+The options in `emulatorArgs` and `copperlineOptions` have priority. For another Amiga, remove `machine` and use them (`quickstart=a1200,0` for WinUAE, `--amiga_model=A1200` for FS-UAE).
+
+## Profile the program, and look inside the Amiga
+
+During a debug session, run the command **Amiga Assembly: Profile a frame** (F1, or the flame icon in the debug toolbar) to see where the time of a frame goes. In the profile, click **Inside the Amiga** to see what the CPU, the blitter, the Copper and the DMA do at the same time.
+
+See the [Profiler](Profiler) page. The official WinUAE (`winuae6`) has no profiler.
+
 ## Copper debugging
 
 You may debug the copper list like a normal assembly program and add breakpoints. Some fs-uae internals make the stepping jump over some lines, and the breakpoints may be hit after the selected line.
@@ -344,6 +370,7 @@ Then use an `attach` configuration, proposed by **Amiga-Assembly: WinUAE 6.1 Att
 
 ### Differences with the bundled emulators
 
+- The [profiler](Profiler) is not available.
 - The copper thread and the trace frames are not available. The callers in the call stack are guessed from the return addresses found on the stack.
 - The exceptions are described with the instruction, the address and the access that caused them.
 - The `$` prefix in the debug console sends a [monitor command](https://github.com/tonioni/WinUAE/blob/master/README_unix.md#winuae-monitor-commands) to WinUAE, for example `$tasks`.

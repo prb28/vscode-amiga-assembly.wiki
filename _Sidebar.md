@@ -7,6 +7,7 @@
 - [Workspace](Prepare-workspace)
 - [Debugging](Debugging-emulator)
 ### Features
+- [Profiler and Inside the Amiga](Profiler)
 - [Calculator](Calculator)
 - [Color editor](Color-editor)
 - [Converter](Converter)
