@@ -103,6 +103,16 @@ Try to activate the long paths in windows :
 
 # How can I use an alternate kickstart?
 
+With any emulator: run the command **Amiga Assembly: Configure the Amiga machine**, check **Use my own Kickstart ROM** and choose the file, or set `kickstart` in the `machine` of the launch configuration (see [Choose the Amiga machine](Amiga-machine)):
+```json
+"machine": {
+    "model": "A500",
+    "kickstart": "C:/my_path_to_kickstarts/Kickstart1.3.rom"
+}
+```
+
+With the emulator options, which have priority:
+
 For fs-uae launch configuration add the parameter:
 - "--kickstart_file=C:/my_path_to_kickstarts/Kickstart1.3.rom"
 

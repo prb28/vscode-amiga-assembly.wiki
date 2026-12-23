@@ -109,5 +109,6 @@ With a double buffer, the picture is prepared one frame ahead. Profile several f
 |The commands are not available|Start a debug session first|
 |*The official WinUAE has no profiler*|Use `winuae`, `fs-uae` or `copperline` as `emulatorType`|
 |*A session with 'debugServer' cannot be profiled*|Remove `debugServer` from the launch configuration|
+|*The emulator did not count the cycles of the CPU*|The [machine](Amiga-machine) has a 68040 or 68060: choose a 68030 or older CPU to profile|
 |**Inside the Amiga** is not shown|The profile was made with Copperline: use the bundled WinUAE or FS-UAE|
 |With FS-UAE, some lines have no cost|FS-UAE does not give the position of all the instructions: their time is counted in the routine, not in its lines. Use WinUAE if you can|

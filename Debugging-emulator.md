@@ -6,23 +6,7 @@ Follow [this wiki page](Prepare-workspace) and the [build wiki page](Building)
 
 ## Choose the Amiga to emulate
 
-Run the command **Amiga Assembly: Configure the Amiga machine** (F1). It asks for the memory and the system ROM, and writes them in `launch.json`. The same setting works with all the emulators:
-
-```json
-"machine": {
-    "model": "A500",
-    "slowRam": "512K",
-    "kickstart": "C:/my_path_to_kickstarts/Kickstart1.3.rom"
-}
-```
-
-|Name|Description|
-|----|-----------|
-|model|`A500`: 68000 at 7 MHz, original chipset (OCS), 512 KB of chip RAM, PAL. It is the only model for now.|
-|slowRam|`512K` (default): the trapdoor expansion, at `$C00000`. `0`: no expansion.|
-|kickstart|Optional, path of a Kickstart ROM. Without it, the emulators use the free AROS ROM (the official WinUAE can use a Kickstart it already knows).|
-
-The options in `emulatorArgs` and `copperlineOptions` have priority. For another Amiga, remove `machine` and use them (`quickstart=a1200,0` for WinUAE, `--amiga_model=A1200` for FS-UAE).
+Run the command **Amiga Assembly: Configure the Amiga machine** (F1): click the Amiga 500, 500+, 600, 1200, 3000, 4000 or CD32, check its expansions, choose the Kickstart ROM, and **Save**. It is written in `launch.json` (`"machine": { "model": "A1200" }`), and the same setting works with all the emulators. See [Choose the Amiga machine](Amiga-machine).
 
 ## Profile the program, and look inside the Amiga
 

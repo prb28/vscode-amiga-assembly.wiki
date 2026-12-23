@@ -48,8 +48,10 @@ The extension runs `copperline-ctl --dap` and maps the shared launch settings:
 | `copperlineAdapter` | Optional override for the adapter executable; defaults to `copperline-ctl` beside `emulatorBin`, or on PATH. |
 | `copperlineOptions` | Copperline-specific launch or attach arguments. |
 
-For example, to use an A1200 with 8 MB fast RAM, add `"model": "A1200"` and
-`"fast": "8M"` inside `copperlineOptions`. You can also select a TOML `config`,
+To choose the Amiga, the simplest is the `machine` setting, the same for all the
+emulators: see [Choose the Amiga machine](Amiga-machine). The options of
+`copperlineOptions` have priority over it: for example, to use an A1200 with 8 MB
+fast RAM, add `"model": "A1200"` and `"fast": "8M"` inside `copperlineOptions`. You can also select a TOML `config`,
 a Kickstart `rom`, or use `headless: true` to debug without an emulator window.
 `factory: true` ignores Copperline's saved launcher default, making the example
 independent of that setting. A `copperline.toml` in the working directory can

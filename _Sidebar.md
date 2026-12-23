@@ -6,6 +6,7 @@
 - [Building](Building)
 - [Workspace](Prepare-workspace)
 - [Debugging](Debugging-emulator)
+- [Choose the Amiga machine](Amiga-machine)
 ### Features
 - [Profiler and Inside the Amiga](Profiler)
 - [Calculator](Calculator)
