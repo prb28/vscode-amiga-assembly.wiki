@@ -16,6 +16,8 @@ See the [Profiler](Profiler) page. The official WinUAE (`winuae6`) has no profil
 
 ## Copper debugging
 
+To pause the copper instead of the CPU, use the pause button on the line `copper` of the call stack.
+
 You may debug the copper list like a normal assembly program and add breakpoints. Some fs-uae internals make the stepping jump over some lines, and the breakpoints may be hit after the selected line.
 
 ![Debugging copper](images/debugcopper.gif)
@@ -195,12 +197,15 @@ The debugger communicates with the emulator with tcp/ip socket.
 |trace| If true logs will be added to the output console (communication protocol)|
 |emulatorType|  Type of the emulator : 'winuae', 'fs-uae', 'winuae6' (see [Debugging with WinUAE 6.1](#debugging-with-winuae-61-or-later)) or 'copperline'|
 |emulatorBin|  Path of the emulator executable. Optional for 'winuae' and 'fs-uae' (bundled versions), required for 'winuae6'|
-|program| Local path of target Amiga binary|
+|program| Local path of target Amiga binary. Optional with `floppy`|
+|floppy| Local path of a disk image to boot from, see [Debugging a floppy](#debugging-a-floppy-trackloader)|
+|segments| With `floppy` and `program`: addresses of the hunks of the program, such as `["0x40000"]`|
+|entryPoint| With `floppy`: address of the first instruction of the program, where `stopOnEntry` stops. Default: the first of `segments`, or the boot block without a `program`|
 |remoteProgram| Remote path of target Amiga binary|
 |sourceFileMap| Sources paths replacements (useful if the build was done in a another directory)|
 |rootSourceFileMap|  Additional paths for sources|
 |emulatorArgs| Options to send to the emulator (see fs-uae options)|
-|exceptionMask|  Binary mask to trigger exceptions catch during debug (see table below)|
+|exceptionMask|  Binary mask to trigger exceptions catch during debug (see table below). 0: no exception is caught|
 |emulatorStartDelay|  Delay before starting the emulator|
 |noDebug| Run without debugging |
 |preLaunchTask|  (replacement of buildWorkspace) : Set to "amigaassembly: build" to build the workspace before launch|
@@ -264,6 +269,66 @@ This gives you additional views of formatted variable values.
 This displays the offset from a label in your source code alongside address registers where possible.
 
 ![Label offset annotations screenshot](images/labeloffsetannot.png)
+
+## Debugging a floppy (trackloader)
+
+From extension 1.10.2, the debugger can start the Amiga from an ADF disk image whose program is loaded by its own boot block, without AmigaDOS, as many games and demos do. It works with the bundled WinUAE and FS-UAE, and with [WinUAE 6.1](#debugging-with-winuae-61-or-later). For Copperline, see [its page](Copperline#debug-a-floppy).
+
+### Without the sources
+
+Only the disk is needed:
+
+```json
+{
+    "type": "amiga-assembly",
+    "request": "launch",
+    "name": "Debug a floppy",
+    "emulatorType": "winuae",
+    "machine": { "model": "A500" },
+    "floppy": "${workspaceFolder}/build/disk.adf",
+    "stopOnEntry": true
+}
+```
+
+- With `stopOnEntry`, the debugger stops at the first instruction of the boot block, wherever the Kickstart loads it.
+- With `"entryPoint": "0x40000"`, it stops at this address instead, for example when the game is loaded.
+- Without `stopOnEntry`, the program runs until you click **Pause**.
+
+The code is shown disassembled in a `.dbgasm` file, with the address and the bytes of each instruction. You can step in it and set breakpoints in its margin. The **Disassembly View** of VS Code can also be used: right click in the editor or in the call stack, then **Open Disassembly View**.
+
+### With the sources
+
+Add the program with its symbols, and the address where the boot block loads it:
+
+```json
+{
+    "type": "amiga-assembly",
+    "request": "launch",
+    "name": "Debug my trackloader",
+    "emulatorType": "winuae",
+    "machine": { "model": "A500" },
+    "program": "${workspaceFolder}/build/game",
+    "floppy": "${workspaceFolder}/build/disk.adf",
+    "segments": ["0x40000"],
+    "stopOnEntry": true,
+    "preLaunchTask": "trackloader: create ADF"
+}
+```
+
+- `program` is not run: it only gives the symbols and the source lines. It must be a hunk executable linked from the same objects as the binary written on the disk, and assembled with `-linedebug`.
+- `segments` has one address for each hunk of `program`, in the same order. With the vlink option `-mall` there is a single hunk, so a single address.
+- The breakpoints can be set before the start.
+
+The [example workspace](Example-workspace#start-it-from-a-floppy) has a complete example. To write the binary on the disk, see `rawFiles` in [ADF disk file](ADFTools).
+
+### Good to know
+
+- **A step over a call that does not return** (the jump to the game, a menu that waits for a choice) does not end by itself: use **Step Into**, a breakpoint, or **Pause**.
+- **A step over `DoIO` takes some seconds**: the disk is read at the speed of a real drive.
+- **Some programs cause an exception on purpose**, to detect the CPU: add `"exceptionMask": 0` to not stop there.
+- The exceptions are caught only from the entry point, because the ROM causes some during the boot.
+- **Restart** is not available: stop the session and start a new one.
+- The [profiler](Profiler) needs a `program`.
 
 ## Debugging with WinUAE 6.1 or later
 

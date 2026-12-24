@@ -102,6 +102,22 @@ Alternatively, supply `address` and `token` inside `copperlineOptions`.
 Disconnecting an attached session leaves the emulator running; stopping a
 launched session closes the emulator.
 
+## Debug a floppy
+
+The `floppy` setting is not available with Copperline, whose launch request
+needs a program. You can start Copperline with the disk, then attach to it:
+
+```sh
+copperline --factory --model A500 --control-gui :0 --control-info copperline-control.json build/disk.adf
+```
+
+Use the attach configuration above, without `stopOnEntry`. The emulator does not
+wait for the debugger: attach at once, then add an instruction breakpoint at the
+address of your program, or pause. `program` is required but not used to find the
+code: it is shown disassembled, without its sources. To debug a floppy with its
+sources, or from its boot block, use
+[WinUAE or FS-UAE](Debugging-emulator#debugging-a-floppy-trackloader).
+
 ## Debugger views
 
 Use VS Code's Variables, Watch, Call Stack, Disassembly and memory views.

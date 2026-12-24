@@ -27,3 +27,15 @@ The program starts with a menu. Choose an example with the keys 1 to 8, or with 
 The comments at the top of each source file say what to look at.
 
 To start an example directly, without the menu, set `START` to its number in `gencop.s`.
+
+## Start it from a floppy
+
+From extension 1.10.2, the same program can also be started from a disk without AmigaDOS (trackloader). Choose the launch configuration **WinUAE Trackloader Debug** or **FS-UAE Trackloader Debug**: it builds `build/trackloader.adf`, starts the Amiga with this disk and stops at the first instruction of `gencop.s`.
+
+| File | What it does |
+|---|---|
+| `trackloader/bootblock.s` | Boot block: loads the program from the disk at $40000 and starts it |
+| `trackloader/raw.ld` | Linker script: puts the program at the same address in the binary written on the disk |
+| `.vscode/tasks.json` | The task `trackloader: create ADF` builds the program twice, for the debugger and for the disk, then the ADF |
+
+See [Debugging a floppy](Debugging-emulator#debugging-a-floppy-trackloader) to do the same with your program, or with a disk without its sources.

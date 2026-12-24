@@ -40,6 +40,7 @@ File : .vscode/tasks.json
 |excludes| Filter for the filenames to exclude from the copy|
 |adfCreateOptions| <br>Options for the adf creation<br><p>-f, --file-system=INT file-system for the disk<br>0 - OFS (default)<br>1 - FFS<br>2 - I-OFS<br>3 - I-FFS<br>4 - DC-OFS<br>5 - DC-FFS</p><br>-H  --hd format with high density<br>-l, --label=NAME use NAME as disk label |
 |bootBlockSourceFile|  Will build this assembly source file and add it as a boot block|
+|rawFiles| Files written on the sectors of the disk, without file system: a list of `{ "file": "build/game.bin", "offset": 1024 }`. `offset` is the position on the disk in bytes, from 1024 (after the boot block). They replace what is at this position, and AmigaDOS does not see them. `sourceRootDir` is not needed with them. See [below](#task-definition-of-a-program-loaded-by-its-boot-block)|
 
 ## Task definition to create an empty ADF file with a boot block
 ```json
@@ -129,6 +130,33 @@ The DiskType flag informs of the disk format :
 - FFS = Fast File System (AmigaDOS 2.04)
 - INTL = International characters Mode (see section 5.4).
 - DIRC = stands for Directory Cache Mode. This mode speeds up directory listing, but uses more disk space (see section 4.7). 
+
+## Task definition of a program loaded by its boot block
+
+A trackloader reads the sectors of the disk itself, without AmigaDOS: the program is written just after the boot block with `rawFiles` (from extension 1.10.2).
+
+```json
+{
+	"type": "amigaassembly",
+	"adfgenerator": {
+		"outputADFFile": "build/trackloader.adf",
+		"adfCreateOptions": [
+			"--label=TRACKLOADER"
+		],
+		"bootBlockSourceFile": "trackloader/bootblock.s",
+		"rawFiles": [
+			{
+				"file": "build/gencop.bin",
+				"offset": 1024
+			}
+		]
+	},
+	"problemMatcher": [],
+	"label": "trackloader: create ADF"
+}
+```
+
+The file must be a raw binary, linked for the address where the boot block loads it (vlink `-brawbin1`). The [example workspace](Example-workspace#start-it-from-a-floppy) has the boot block, the linker script and the tasks that build it. To debug this disk, see [Debugging a floppy](Debugging-emulator#debugging-a-floppy-trackloader).
 
 ## Chaining the build
 
